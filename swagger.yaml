@@ -1,0 +1,358 @@
+openapi: 3.0.3
+info:
+  title: Titanbay Interview API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  db:
+                    type: string
+                    example: PGlite
+
+  /funds:
+    get:
+      summary: List all funds
+      tags: [Funds]
+      responses:
+        "200":
+          description: List of funds
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Fund"
+
+    post:
+      summary: Create a fund
+      tags: [Funds]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFundDto"
+      responses:
+        "201":
+          description: Fund created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fund"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+
+    put:
+      summary: Update a fund
+      tags: [Funds]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateFundDto"
+      responses:
+        "200":
+          description: Fund updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fund"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /funds/{id}:
+    get:
+      summary: Get a fund by ID
+      tags: [Funds]
+      parameters:
+        - $ref: "#/components/parameters/FundId"
+      responses:
+        "200":
+          description: Fund found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Fund"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /funds/{fund_id}/investments:
+    get:
+      summary: List investments for a fund
+      tags: [Investments]
+      parameters:
+        - $ref: "#/components/parameters/FundIdPath"
+      responses:
+        "200":
+          description: List of investments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Investment"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    post:
+      summary: Create an investment for a fund
+      tags: [Investments]
+      parameters:
+        - $ref: "#/components/parameters/FundIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvestmentDto"
+      responses:
+        "201":
+          description: Investment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Investment"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /investors:
+    get:
+      summary: List all investors
+      tags: [Investors]
+      responses:
+        "200":
+          description: List of investors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Investor"
+
+    post:
+      summary: Create an investor
+      tags: [Investors]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInvestorDto"
+      responses:
+        "201":
+          description: Investor created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Investor"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+
+components:
+  parameters:
+    FundId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+
+    FundIdPath:
+      name: fund_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+
+  schemas:
+    Fund:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+        name:
+          type: string
+          example: Titanbay Growth Fund III
+        vintage_year:
+          type: integer
+          example: 2025
+        target_size_usd:
+          type: number
+          example: 10000000.11
+        status:
+          type: string
+          enum: [Fundraising, Investing, Closed]
+          example: Closed
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-03-13T19:55:21.480Z"
+
+    CreateFundDto:
+      type: object
+      required: [name, vintage_year, target_size_usd, status]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: Titanbay Growth Fund IV
+        vintage_year:
+          type: integer
+          minimum: 1900
+          maximum: 2100
+          example: 2026
+        target_size_usd:
+          type: number
+          exclusiveMinimum: 0
+          example: 50000000
+        status:
+          type: string
+          enum: [Fundraising, Investing, Closed]
+          example: Fundraising
+
+    UpdateFundDto:
+      allOf:
+        - $ref: "#/components/schemas/CreateFundDto"
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: string
+              format: uuid
+              example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+
+    Investor:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
+        name:
+          type: string
+          example: CalPERS
+        investor_type:
+          type: string
+          enum: [Individual, Institution, Family Office]
+          example: Institution
+        email:
+          type: string
+          format: email
+          example: privateequity@calpers.ca.gov
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-03-13T20:27:40.477Z"
+
+    CreateInvestorDto:
+      type: object
+      required: [name, investor_type, email]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: CalPERS
+        investor_type:
+          type: string
+          enum: [Individual, Institution, Family Office]
+          example: Institution
+        email:
+          type: string
+          format: email
+          example: privateequity@calpers.ca.gov
+
+    Investment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: aa975c48-7e6f-4c35-80b1-2769a27ad3a1
+        investor_id:
+          type: string
+          format: uuid
+          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
+        fund_id:
+          type: string
+          format: uuid
+          example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+        amount_usd:
+          type: number
+          example: 75000000
+        investment_date:
+          type: string
+          format: date
+          example: "2024-09-23"
+
+    CreateInvestmentDto:
+      type: object
+      required: [investor_id, amount_usd, investment_date]
+      properties:
+        investor_id:
+          type: string
+          format: uuid
+          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
+        amount_usd:
+          type: number
+          exclusiveMinimum: 0
+          example: 75000000
+        investment_date:
+          type: string
+          format: date
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          example: "2024-09-23"
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        status:
+          type: integer
+          example: 404
+        message:
+          type: string
+          example: Resource not found
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
