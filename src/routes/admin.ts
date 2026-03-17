@@ -1,6 +1,4 @@
 import { Router } from "express";
-import { makeBusinessController } from "@/controllers/business.js";
-import { makeAdminController } from "@/controllers/admin.js";
 import { validateBody } from "@/middleware/validate.js";
 import { requireRole } from "@/middleware/auth.js";
 import { CreateBusinessDto } from "@/dtos/business.js";
