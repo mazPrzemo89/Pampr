@@ -1,9 +1,11 @@
 import { Admin } from "@/types/index.js";
 import { IAdminRepository } from "@/repositories/interfaces.js";
+import { AppError } from "@/middleware/error.js";
 
 export interface IAdminService {
   getById(id: string): Promise<Admin>;
   linkToBusiness(adminId: string, businessId: string): Promise<void>;
+  verifyBusinessAccess(adminId: string, businessId: string): Promise<void>;
 }
 
 export class AdminService implements IAdminService {
@@ -17,5 +19,10 @@ export class AdminService implements IAdminService {
 
   async linkToBusiness(adminId: string, businessId: string): Promise<void> {
     await this.admins.linkToBusiness(adminId, businessId);
+  }
+
+  async verifyBusinessAccess(adminId: string, businessId: string): Promise<void> {
+    const linked = await this.admins.isLinkedToBusiness(adminId, businessId);
+    if (!linked) throw new AppError(403, "Forbidden");
   }
 }

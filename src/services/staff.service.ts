@@ -6,6 +6,7 @@ export interface IStaffService {
   listByBusiness(businessId: string): Promise<Staff[]>;
   createForBusiness(businessId: string, data: CreateStaffDto): Promise<Staff>;
   getById(id: string): Promise<Staff>;
+  deleteById(id: string): Promise<void>;
 }
 
 export class StaffService implements IStaffService {
@@ -26,5 +27,9 @@ export class StaffService implements IStaffService {
     const staff = await this.staff.findById(id);
     if (!staff) throw new Error("Staff not found");
     return staff;
+  }
+
+  async deleteById(id: string): Promise<void> {
+    await this.staff.deleteById(id);
   }
 }

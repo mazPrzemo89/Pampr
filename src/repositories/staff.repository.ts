@@ -24,4 +24,8 @@ export class StaffRepository implements IStaffRepository {
     );
     return staff;
   }
+
+  async deleteById(id: string): Promise<void> {
+    await query("DELETE FROM staff WHERE id = $1", [id]);
+  }
 }

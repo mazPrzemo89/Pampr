@@ -41,12 +41,22 @@ export function makeAdminController(
     createStaff: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);
-        const admin = await adminService.getById(adminId);
-        const staff = await staffService.createForBusiness(
-          admin.business_id,
-          req.body as CreateStaffDto,
-        );
+        const businessId = req.params.businessId as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const staff = await staffService.createForBusiness(businessId, req.body as CreateStaffDto);
         created(res, staff);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    deleteStaff: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const staff = await staffService.getById(req.params.staffId as string);
+        await adminService.verifyBusinessAccess(adminId, staff.business_id);
+        await staffService.deleteById(staff.id);
+        res.status(204).send();
       } catch (err) {
         next(err);
       }

@@ -23,9 +23,10 @@ router.post(
 );
 
 // Staff
+router.delete("/staff/:staffId", adminController.deleteStaff);
 router.get("/staff", adminController.listStaff);
 router.post(
-  "/staff",
+  "/business/:businessId/staff",
   validateBody(CreateStaffDto),
   adminController.createStaff,
 );

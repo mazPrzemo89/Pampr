@@ -21,6 +21,7 @@ export interface IBusinessRepository {
 export interface IAdminRepository {
   findById(id: string): Promise<Admin | null>;
   linkToBusiness(adminId: string, businessId: string): Promise<void>;
+  isLinkedToBusiness(adminId: string, businessId: string): Promise<boolean>;
 }
 
 export interface IUserRepository {
@@ -31,6 +32,7 @@ export interface IStaffRepository {
   findByBusiness(businessId: string): Promise<Staff[]>;
   findById(id: string): Promise<Staff | null>;
   create(businessId: string, data: CreateStaffDto): Promise<Staff>;
+  deleteById(id: string): Promise<void>;
 }
 
 export interface ITreatmentCategoryRepository {

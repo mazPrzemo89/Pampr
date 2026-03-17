@@ -16,4 +16,12 @@ export class AdminRepository implements IAdminRepository {
       [adminId, businessId],
     );
   }
+
+  async isLinkedToBusiness(adminId: string, businessId: string): Promise<boolean> {
+    const [row] = await query<{ exists: boolean }>(
+      "SELECT EXISTS (SELECT 1 FROM business_admin WHERE admin_id = $1 AND business_id = $2)",
+      [adminId, businessId],
+    );
+    return row.exists;
+  }
 }
