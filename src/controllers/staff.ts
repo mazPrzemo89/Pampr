@@ -1,0 +1,74 @@
+import { Request, Response, NextFunction } from "express";
+import { AppError } from "@/middleware/error.js";
+import { IBusinessService } from "@/services/business.service.js";
+import { IStaffService } from "@/services/staff.service.js";
+import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
+import { ITreatmentService } from "@/services/treatment.service.js";
+import { IBookingService } from "@/services/booking.service.js";
+import { ok } from "@/utils/success.js";
+
+export function makeStaffController(
+  businessService: IBusinessService,
+  staffService: IStaffService,
+  categoryService: ITreatmentCategoryService,
+  treatmentService: ITreatmentService,
+  bookingService: IBookingService,
+) {
+  function getStaffId(req: Request): string {
+    const staffId = req.auth?.id;
+    if (!staffId) {
+      throw new AppError(401, "Unauthorized");
+    }
+    return staffId;
+  }
+
+  return {
+    listBusinesses: async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const businesses = await businessService.listAll();
+        ok(res, businesses);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    listCategories: async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const staffId = getStaffId(_req);
+        const staff = await staffService.getById(staffId);
+        const categories = await categoryService.listByBusiness(staff.business_id);
+        ok(res, categories);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    listTreatments: async (_req: Request, res: Response, next: NextFunction) => {
+      try {
+        const staffId = getStaffId(_req);
+        const staff = await staffService.getById(staffId);
+        const treatments = await treatmentService.listByBusiness(staff.business_id);
+        ok(res, treatments);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    listBookingsForBusiness: async (
+      req: Request<{ business_id: string }>,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      try {
+        const staffId = getStaffId(req);
+        const bookings = await bookingService.listForBusinessForStaff(
+          staffId,
+          req.params.business_id,
+        );
+        ok(res, bookings);
+      } catch (err) {
+        next(err);
+      }
+    },
+  };
+}

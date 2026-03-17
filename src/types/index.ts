@@ -1,24 +1,57 @@
-export interface Fund {
+export interface Business {
   id: string;
   name: string;
-  vintage_year: number;
-  target_size_usd: string; // decimal as string to avoid precision loss
-  status: "Fundraising" | "Investing" | "Closed";
-  created_at: string;
-}
-
-export interface Investor {
-  id: string;
-  name: string;
-  investor_type: "Individual" | "Institution" | "Family Office";
   email: string;
-  created_at: string;
+  phone: string | null;
+  address: string | null;
 }
 
-export interface Investment {
+export interface Admin {
   id: string;
-  investor_id: string;
-  fund_id: string;
-  amount_usd: string; // decimal as string to avoid precision loss
-  investment_date: string;
+  name: string;
+  email: string;
+  business_id: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+}
+
+export interface Staff {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  business_id: string;
+}
+
+export interface TreatmentCategory {
+  id: string;
+  name: string;
+  business_id: string;
+}
+
+export interface Treatment {
+  id: string;
+  type: string;
+  business_id: string;
+  price: string; // decimal as string to avoid precision loss
+  duration: number;
+  category_id: string;
+}
+
+export interface Booking {
+  id: string;
+  user_id: string;
+  business_id: string;
+  staff_id: string;
+  treatment_type: string;
+  date: string;
+  time: string;
+  cancelled: boolean;
+  cancellation_time: string | null;
+  cancellation_reason: string | null;
 }

@@ -14,6 +14,7 @@ export class AppError extends Error {
   constructor(
     public readonly statusCode: number,
     message: string,
+    public readonly details?: unknown,
   ) {
     super(message);
     this.name = "AppError";
@@ -43,7 +44,7 @@ export function errorHandler(
 ): void {
   logger.error(err);
   if (err instanceof AppError) {
-    sendError(res, err.statusCode, err.message);
+    sendError(res, err.statusCode, err.message, err.details);
     return;
   }
 
@@ -64,6 +65,11 @@ export function errorHandler(
         badRequest(res, "Value violates a constraint");
         return;
     }
+  }
+
+  if (process.env.NODE_ENV !== "production" && err instanceof Error) {
+    serverError(res, err.message, { stack: err.stack });
+    return;
   }
 
   serverError(res);

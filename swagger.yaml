@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Titanbay Interview API
+  title: Pampr API
   version: 1.0.0
 
 servers:
@@ -25,309 +25,390 @@ paths:
                     type: string
                     example: PGlite
 
-  /funds:
+  /admin/business:
     get:
-      summary: List all funds
-      tags: [Funds]
+      summary: List businesses (admin)
       responses:
         "200":
-          description: List of funds
+          description: List of businesses
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Fund"
+                  $ref: "#/components/schemas/Business"
 
     post:
-      summary: Create a fund
-      tags: [Funds]
+      summary: Create a business
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateFundDto"
+              $ref: "#/components/schemas/CreateBusinessDto"
       responses:
         "201":
-          description: Fund created
+          description: Business created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Fund"
-        "400":
-          $ref: "#/components/responses/ValidationError"
+                $ref: "#/components/schemas/Business"
 
-    put:
-      summary: Update a fund
-      tags: [Funds]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/UpdateFundDto"
-      responses:
-        "200":
-          description: Fund updated
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Fund"
-        "400":
-          $ref: "#/components/responses/ValidationError"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  /funds/{id}:
+  /admin/staff:
     get:
-      summary: Get a fund by ID
-      tags: [Funds]
-      parameters:
-        - $ref: "#/components/parameters/FundId"
+      summary: List staff for admin's business
       responses:
         "200":
-          description: Fund found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Fund"
-        "404":
-          $ref: "#/components/responses/NotFound"
-
-  /funds/{fund_id}/investments:
-    get:
-      summary: List investments for a fund
-      tags: [Investments]
-      parameters:
-        - $ref: "#/components/parameters/FundIdPath"
-      responses:
-        "200":
-          description: List of investments
+          description: List of staff
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Investment"
-        "404":
-          $ref: "#/components/responses/NotFound"
+                  $ref: "#/components/schemas/Staff"
 
     post:
-      summary: Create an investment for a fund
-      tags: [Investments]
-      parameters:
-        - $ref: "#/components/parameters/FundIdPath"
+      summary: Create staff for admin's business
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateInvestmentDto"
+              $ref: "#/components/schemas/CreateStaffDto"
       responses:
         "201":
-          description: Investment created
+          description: Staff created
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Investment"
-        "400":
-          $ref: "#/components/responses/ValidationError"
-        "404":
-          $ref: "#/components/responses/NotFound"
+                $ref: "#/components/schemas/Staff"
 
-  /investors:
+  /admin/treatment-category:
+    post:
+      summary: Create a treatment category for admin's business
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTreatmentCategoryDto"
+      responses:
+        "201":
+          description: Treatment category created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TreatmentCategory"
+
+  /admin/treatment:
+    post:
+      summary: Create a treatment for admin's business
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTreatmentDto"
+      responses:
+        "201":
+          description: Treatment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Treatment"
+
+  /user/business:
     get:
-      summary: List all investors
-      tags: [Investors]
+      summary: List businesses (user)
       responses:
         "200":
-          description: List of investors
+          description: List of businesses
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Investor"
+                  $ref: "#/components/schemas/Business"
 
-    post:
-      summary: Create an investor
-      tags: [Investors]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CreateInvestorDto"
+  /user/staff/{business_id}:
+    get:
+      summary: List staff for a business
+      parameters:
+        - $ref: "#/components/parameters/BusinessId"
       responses:
-        "201":
-          description: Investor created
+        "200":
+          description: List of staff
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Investor"
-        "400":
-          $ref: "#/components/responses/ValidationError"
+                type: array
+                items:
+                  $ref: "#/components/schemas/Staff"
+
+  /user/treatment-category/{business_id}:
+    get:
+      summary: List treatment categories for a business
+      parameters:
+        - $ref: "#/components/parameters/BusinessId"
+      responses:
+        "200":
+          description: List of treatment categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TreatmentCategory"
+
+  /user/treatments/{category_id}:
+    get:
+      summary: List treatments for a category
+      parameters:
+        - $ref: "#/components/parameters/CategoryId"
+      responses:
+        "200":
+          description: List of treatments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Treatment"
+
+  /staff/business:
+    get:
+      summary: List businesses (staff)
+      responses:
+        "200":
+          description: List of businesses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Business"
+
+  /staff/treatment-category:
+    get:
+      summary: List treatment categories for the staff's business
+      responses:
+        "200":
+          description: List of treatment categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TreatmentCategory"
+
+  /staff/treatment:
+    get:
+      summary: List treatments for the staff's business
+      responses:
+        "200":
+          description: List of treatments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Treatment"
+
+  /staff/bookings/{business_id}:
+    get:
+      summary: List bookings for a business (staff only)
+      parameters:
+        - $ref: "#/components/parameters/BusinessId"
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
 
 components:
   parameters:
-    FundId:
-      name: id
+    BusinessId:
+      name: business_id
       in: path
       required: true
       schema:
         type: string
         format: uuid
-      example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+      example: a1b2c3d4-1111-2222-3333-444455556666
 
-    FundIdPath:
-      name: fund_id
+    CategoryId:
+      name: category_id
       in: path
       required: true
       schema:
         type: string
         format: uuid
-      example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+      example: 33333333-4444-5555-6666-777777777777
 
   schemas:
-    Fund:
+    Business:
       type: object
       properties:
         id:
           type: string
           format: uuid
-          example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
+          example: a1b2c3d4-1111-2222-3333-444455556666
         name:
           type: string
-          example: Titanbay Growth Fund III
-        vintage_year:
-          type: integer
-          example: 2025
-        target_size_usd:
-          type: number
-          example: 10000000.11
-        status:
+          example: Wellness Studio
+        email:
           type: string
-          enum: [Fundraising, Investing, Closed]
-          example: Closed
-        created_at:
+          format: email
+          example: hello@wellness.example
+        phone:
           type: string
-          format: date-time
-          example: "2026-03-13T19:55:21.480Z"
+          example: "+1234567890"
+        address:
+          type: string
+          example: "123 Main St, Springfield"
 
-    CreateFundDto:
+    CreateBusinessDto:
       type: object
-      required: [name, vintage_year, target_size_usd, status]
+      required: [name, email]
       properties:
         name:
           type: string
           minLength: 1
-          example: Titanbay Growth Fund IV
-        vintage_year:
-          type: integer
-          minimum: 1900
-          maximum: 2100
-          example: 2026
-        target_size_usd:
-          type: number
-          exclusiveMinimum: 0
-          example: 50000000
-        status:
+          example: Wellness Studio
+        email:
           type: string
-          enum: [Fundraising, Investing, Closed]
-          example: Fundraising
+          format: email
+          example: hello@wellness.example
+        phone:
+          type: string
+          example: "+1234567890"
+        address:
+          type: string
+          example: "123 Main St, Springfield"
 
-    UpdateFundDto:
-      allOf:
-        - $ref: "#/components/schemas/CreateFundDto"
-        - type: object
-          required: [id]
-          properties:
-            id:
-              type: string
-              format: uuid
-              example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
-
-    Investor:
+    Staff:
       type: object
       properties:
         id:
           type: string
           format: uuid
-          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
         name:
           type: string
-          example: CalPERS
-        investor_type:
-          type: string
-          enum: [Individual, Institution, Family Office]
-          example: Institution
         email:
           type: string
           format: email
-          example: privateequity@calpers.ca.gov
-        created_at:
+        phone:
           type: string
-          format: date-time
-          example: "2026-03-13T20:27:40.477Z"
+          nullable: true
+        business_id:
+          type: string
+          format: uuid
 
-    CreateInvestorDto:
+    CreateStaffDto:
       type: object
-      required: [name, investor_type, email]
+      required: [name, email]
       properties:
         name:
           type: string
           minLength: 1
-          example: CalPERS
-        investor_type:
-          type: string
-          enum: [Individual, Institution, Family Office]
-          example: Institution
         email:
           type: string
           format: email
-          example: privateequity@calpers.ca.gov
+        phone:
+          type: string
 
-    Investment:
+    TreatmentCategory:
       type: object
       properties:
         id:
           type: string
           format: uuid
-          example: aa975c48-7e6f-4c35-80b1-2769a27ad3a1
-        investor_id:
+        name:
+          type: string
+        business_id:
           type: string
           format: uuid
-          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
-        fund_id:
-          type: string
-          format: uuid
-          example: 019ce8c4-8e0c-7b36-877d-d746120bcf12
-        amount_usd:
-          type: number
-          example: 75000000
-        investment_date:
-          type: string
-          format: date
-          example: "2024-09-23"
 
-    CreateInvestmentDto:
+    CreateTreatmentCategoryDto:
       type: object
-      required: [investor_id, amount_usd, investment_date]
+      required: [name]
       properties:
-        investor_id:
+        name:
+          type: string
+          minLength: 1
+
+    Treatment:
+      type: object
+      properties:
+        id:
           type: string
           format: uuid
-          example: 07a1960e-f99b-48fa-aaa0-f41e83740ed8
-        amount_usd:
+        type:
+          type: string
+        price:
           type: number
-          exclusiveMinimum: 0
-          example: 75000000
-        investment_date:
+        duration:
+          type: integer
+        category_id:
+          type: string
+          format: uuid
+        business_id:
+          type: string
+          format: uuid
+
+    CreateTreatmentDto:
+      type: object
+      required: [type, price, duration, category_id]
+      properties:
+        type:
+          type: string
+          minLength: 1
+        price:
+          type: number
+          minimum: 0
+        duration:
+          type: integer
+          minimum: 1
+        category_id:
+          type: string
+          format: uuid
+
+    Booking:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        business_id:
+          type: string
+          format: uuid
+        staff_id:
+          type: string
+          format: uuid
+        treatment_type:
+          type: string
+        date:
           type: string
           format: date
-          pattern: '^\d{4}-\d{2}-\d{2}$'
-          example: "2024-09-23"
+        time:
+          type: string
+          format: time
+        cancelled:
+          type: boolean
+        cancellation_time:
+          type: string
+          format: date-time
+          nullable: true
+        cancellation_reason:
+          type: string
+          nullable: true
 
     ErrorResponse:
       type: object

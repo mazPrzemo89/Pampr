@@ -7,7 +7,7 @@ types.setTypeParser(types.builtins.NUMERIC, (value: string) => Number(value));
 const pool = new Pool({
   host: "localhost",
   port: 5432,
-  database: "postgres",
+  database: "Pamprr",
   password: "yourpassword",
   user: "postgres",
 });

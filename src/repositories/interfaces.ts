@@ -1,22 +1,48 @@
-import { Fund, Investor, Investment } from "@/types/index.js";
-import { CreateFundDto } from "@/dtos/funds.js";
-import { CreateInvestorDto } from "@/dtos/investors.js";
-import { CreateInvestmentDto } from "@/dtos/investments.js";
+import {
+  Admin,
+  Booking,
+  Business,
+  Staff,
+  Treatment,
+  TreatmentCategory,
+  User,
+} from "@/types/index.js";
+import { CreateBusinessDto } from "@/dtos/business.js";
+import { CreateStaffDto } from "@/dtos/staff.js";
+import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { CreateTreatmentDto } from "@/dtos/treatment.js";
 
-export interface IFundRepository {
-  findAll(): Promise<Fund[]>;
-  findById(id: string): Promise<Fund | null>;
-  create(data: CreateFundDto): Promise<Fund>;
-  update(id: string, data: CreateFundDto): Promise<Fund | null>;
+export interface IBusinessRepository {
+  findAll(): Promise<Business[]>;
+  findById(id: string): Promise<Business | null>;
+  create(data: CreateBusinessDto): Promise<Business>;
 }
 
-export interface IInvestorRepository {
-  findAll(): Promise<Investor[]>;
-  findById(id: string): Promise<Investor | null>;
-  create(data: CreateInvestorDto): Promise<Investor>;
+export interface IAdminRepository {
+  findById(id: string): Promise<Admin | null>;
 }
 
-export interface IInvestmentRepository {
-  findByFund(fundId: string): Promise<Investment[]>;
-  create(fundId: string, data: CreateInvestmentDto): Promise<Investment>;
+export interface IUserRepository {
+  findById(id: string): Promise<User | null>;
+}
+
+export interface IStaffRepository {
+  findByBusiness(businessId: string): Promise<Staff[]>;
+  findById(id: string): Promise<Staff | null>;
+  create(businessId: string, data: CreateStaffDto): Promise<Staff>;
+}
+
+export interface ITreatmentCategoryRepository {
+  findByBusiness(businessId: string): Promise<TreatmentCategory[]>;
+  create(businessId: string, data: CreateTreatmentCategoryDto): Promise<TreatmentCategory>;
+}
+
+export interface ITreatmentRepository {
+  findByCategory(categoryId: string): Promise<Treatment[]>;
+  findByBusiness(businessId: string): Promise<Treatment[]>;
+  create(businessId: string, data: CreateTreatmentDto): Promise<Treatment>;
+}
+
+export interface IBookingRepository {
+  findByBusiness(businessId: string): Promise<Booking[]>;
 }

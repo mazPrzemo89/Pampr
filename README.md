@@ -18,32 +18,35 @@ The server starts at `http://localhost:3000`.
 
 ## Seeding the database
 
-To populate the database with sample data (a fund, an investor, and an investment):
+To populate the database with sample data (a business, an admin, a user, staff, treatments, and a booking):
 
 ```bash
 npm run seed
 ```
 
-This inserts the following records (idempotent — safe to run multiple times):
-
-| Entity     | Name / ID                              |
-| ---------- | -------------------------------------- |
-| Fund       | Titanbay Growth Fund III               |
-| Investor   | CalPERS                                |
-| Investment | $75,000,000 from CalPERS into the fund |
-
 ## API Documentation
 
-### Routes
+### Routes (examples)
 
-GET /funds
-GET /funds/{id}
-GET /funds/{fund_id}/investments
-PUT /funds
-POST /funds
-POST /funds/{fund_id}/investments
-GET /investors
-POST /investors
+Admin routes:
+- POST /admin/business
+- GET /admin/business
+- POST /admin/staff
+- GET /admin/staff
+- POST /admin/treatment-category
+- POST /admin/treatment
+
+User routes:
+- GET /user/business
+- GET /user/staff/{business_id}
+- GET /user/treatment-category/{business_id}
+- GET /user/treatments/{category_id}
+
+Staff routes:
+- GET /staff/business
+- GET /staff/treatment-category
+- GET /staff/treatment
+- GET /staff/bookings/{business_id}
 
 The OpenAPI specification is available in [swagger.yaml](swagger.yaml).
 

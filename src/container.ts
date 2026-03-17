@@ -1,21 +1,53 @@
-import { FundRepository } from "@/repositories/funds.repository.js";
-import { InvestorRepository } from "@/repositories/investors.repository.js";
-import { InvestmentRepository } from "@/repositories/investments.repository.js";
-import { FundService } from "@/services/funds.service.js";
-import { InvestorService } from "@/services/investors.service.js";
-import { InvestmentService } from "@/services/investments.service.js";
-import { makeFundController } from "@/controllers/funds.js";
-import { makeInvestorController } from "@/controllers/investors.js";
-import { makeInvestmentController } from "@/controllers/investments.js";
+import { AdminRepository } from "@/repositories/admin.repository.js";
+import { BookingRepository } from "@/repositories/booking.repository.js";
+import { BusinessRepository } from "@/repositories/business.repository.js";
+import { StaffRepository } from "@/repositories/staff.repository.js";
+import { TreatmentCategoryRepository } from "@/repositories/treatmentCategory.repository.js";
+import { TreatmentRepository } from "@/repositories/treatment.repository.js";
+import { UserRepository } from "@/repositories/user.repository.js";
+import { AdminService } from "@/services/admin.service.js";
+import { BookingService } from "@/services/booking.service.js";
+import { BusinessService } from "@/services/business.service.js";
+import { StaffService } from "@/services/staff.service.js";
+import { TreatmentCategoryService } from "@/services/treatmentCategory.service.js";
+import { TreatmentService } from "@/services/treatment.service.js";
+import { makeAdminController } from "@/controllers/admin.js";
+import { makeBusinessController } from "@/controllers/business.js";
+import { makeStaffController } from "@/controllers/staff.js";
+import { makeUserController } from "@/controllers/user.js";
 
-const fundRepo = new FundRepository();
-const investorRepo = new InvestorRepository();
-const investmentRepo = new InvestmentRepository();
+const businessRepo = new BusinessRepository();
+const adminRepo = new AdminRepository();
+const userRepo = new UserRepository();
+const staffRepo = new StaffRepository();
+const categoryRepo = new TreatmentCategoryRepository();
+const treatmentRepo = new TreatmentRepository();
+const bookingRepo = new BookingRepository();
 
-const fundService = new FundService(fundRepo);
-const investorService = new InvestorService(investorRepo);
-const investmentService = new InvestmentService(investmentRepo, fundRepo, investorRepo);
+const businessService = new BusinessService(businessRepo);
+const adminService = new AdminService(adminRepo);
+const staffService = new StaffService(staffRepo);
+const categoryService = new TreatmentCategoryService(categoryRepo);
+const treatmentService = new TreatmentService(treatmentRepo);
+const bookingService = new BookingService(bookingRepo, staffRepo);
 
-export const fundController = makeFundController(fundService);
-export const investorController = makeInvestorController(investorService);
-export const investmentController = makeInvestmentController(investmentService);
+export const businessController = makeBusinessController(businessService);
+export const adminController = makeAdminController(
+  adminService,
+  staffService,
+  categoryService,
+  treatmentService,
+);
+export const userController = makeUserController(
+  businessService,
+  staffService,
+  categoryService,
+  treatmentService,
+);
+export const staffController = makeStaffController(
+  businessService,
+  staffService,
+  categoryService,
+  treatmentService,
+  bookingService,
+);
