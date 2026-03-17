@@ -9,4 +9,11 @@ export class AdminRepository implements IAdminRepository {
     ]);
     return admin ?? null;
   }
+
+  async linkToBusiness(adminId: string, businessId: string): Promise<void> {
+    await query(
+      "INSERT INTO business_admin (admin_id, business_id) VALUES ($1, $2)",
+      [adminId, businessId],
+    );
+  }
 }

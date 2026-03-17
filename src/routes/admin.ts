@@ -19,7 +19,7 @@ router.get("/business", businessController.listBusinesses);
 router.post(
   "/business",
   validateBody(CreateBusinessDto),
-  businessController.createBusiness,
+  adminController.createBusiness,
 );
 
 // Staff

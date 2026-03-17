@@ -17,14 +17,13 @@ async function seed() {
 
   // Admin
   await query(
-    `INSERT INTO admins (id, name, email, business_id)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO admins (id, name, email)
+     VALUES ($1, $2, $3)
      ON CONFLICT (id) DO NOTHING`,
     [
       "11111111-2222-3333-4444-555555555555",
       "Admin User",
       "admin@wellness.example",
-      "a1b2c3d4-1111-2222-3333-444455556666",
     ],
   );
 
@@ -100,6 +99,7 @@ async function seed() {
   );
 
   console.log("Seed complete.");
+  process.exit(1);
 }
 
 seed().catch((err) => {

@@ -2,8 +2,8 @@ import { z } from "zod";
 
 export const CreateStaffDto = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().optional(),
+  email: z.email(),
+  phone: z.string(),
 });
 
 export type CreateStaffDto = z.infer<typeof CreateStaffDto>;

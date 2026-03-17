@@ -20,6 +20,7 @@ export interface IBusinessRepository {
 
 export interface IAdminRepository {
   findById(id: string): Promise<Admin | null>;
+  linkToBusiness(adminId: string, businessId: string): Promise<void>;
 }
 
 export interface IUserRepository {

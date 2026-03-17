@@ -34,6 +34,7 @@ const bookingService = new BookingService(bookingRepo, staffRepo);
 export const businessController = makeBusinessController(businessService);
 export const adminController = makeAdminController(
   adminService,
+  businessService,
   staffService,
   categoryService,
   treatmentService,

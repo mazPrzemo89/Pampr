@@ -5,5 +5,5 @@ import logger from "./logger.js";
 
 const PORT = config.PORT;
 app.listen(PORT, () => {
-  logger.info(`Titanbay API running on http://localhost:${PORT}`);
+  logger.info(`Pamprr API running on http://localhost:${PORT}`);
 });

@@ -4,13 +4,16 @@ import { IAdminService } from "@/services/admin.service.js";
 import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
+import { CreateBusinessDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto } from "@/dtos/treatment.js";
 import { ok, created } from "@/utils/success.js";
+import { IBusinessService } from "@/services/business.service.js";
 
 export function makeAdminController(
   adminService: IAdminService,
+  businessService: IBusinessService,
   staffService: IStaffService,
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
@@ -24,6 +27,17 @@ export function makeAdminController(
   }
 
   return {
+    createBusiness: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const business = await businessService.create(req.body as CreateBusinessDto);
+        await adminService.linkToBusiness(adminId, business.id);
+        created(res, business);
+      } catch (err) {
+        next(err);
+      }
+    },
+
     createStaff: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);

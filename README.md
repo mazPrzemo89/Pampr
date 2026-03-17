@@ -1,4 +1,4 @@
-# Titanbay Interview Task
+# Pamprr API
 
 ## Getting Started
 
@@ -29,6 +29,7 @@ npm run seed
 ### Routes (examples)
 
 Admin routes:
+
 - POST /admin/business
 - GET /admin/business
 - POST /admin/staff
@@ -37,12 +38,14 @@ Admin routes:
 - POST /admin/treatment
 
 User routes:
+
 - GET /user/business
 - GET /user/staff/{business_id}
 - GET /user/treatment-category/{business_id}
 - GET /user/treatments/{category_id}
 
 Staff routes:
+
 - GET /staff/business
 - GET /staff/treatment-category
 - GET /staff/treatment

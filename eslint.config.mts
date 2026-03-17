@@ -13,6 +13,7 @@ export default defineConfig([
     rules: {
       "no-console": "warn",
       "preserve-caught-error": "off",
+      "no-explicit-any": "off",
     },
   },
   tseslint.configs.recommended,

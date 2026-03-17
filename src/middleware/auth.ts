@@ -25,6 +25,7 @@ function getHeaderValue(req: Request, key: string): string | undefined {
 export function requireRole(role: Role) {
   return (req: Request, _res: Response, next: NextFunction) => {
     const roleHeader = getHeaderValue(req, "x-role")?.toLowerCase();
+    console.log(roleHeader);
     if (!roleHeader || roleHeader !== role) {
       throw new AppError(401, "Unauthorized");
     }
