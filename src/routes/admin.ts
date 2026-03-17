@@ -33,14 +33,14 @@ router.post(
 
 // Treatment categories
 router.post(
-  "/treatment-category",
+  "/business/:businessId/treatment-category",
   validateBody(CreateTreatmentCategoryDto),
   adminController.createTreatmentCategory,
 );
 
 // Treatments
 router.post(
-  "/treatment",
+  "/business/:businessId/:categoryId/treatment",
   validateBody(CreateTreatmentDto),
   adminController.createTreatment,
 );

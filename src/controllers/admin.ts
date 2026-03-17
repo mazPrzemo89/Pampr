@@ -80,9 +80,10 @@ export function makeAdminController(
     ) => {
       try {
         const adminId = getAdminId(req);
-        const admin = await adminService.getById(adminId);
+        const businessId = req.params.businessId as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
         const category = await categoryService.createForBusiness(
-          admin.business_id,
+          businessId,
           req.body as CreateTreatmentCategoryDto,
         );
         created(res, category);
@@ -98,9 +99,16 @@ export function makeAdminController(
     ) => {
       try {
         const adminId = getAdminId(req);
-        const admin = await adminService.getById(adminId);
+        const businessId = req.params.businessId as string;
+        const categoryId = req.params.categoryId as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const category = await categoryService.getById(categoryId);
+        if (category.business_id !== businessId) {
+          throw new AppError(403, "Forbidden");
+        }
         const treatment = await treatmentService.createForBusiness(
-          admin.business_id,
+          businessId,
+          categoryId,
           req.body as CreateTreatmentDto,
         );
         created(res, treatment);

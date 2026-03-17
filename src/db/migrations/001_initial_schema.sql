@@ -19,8 +19,7 @@ CREATE TABLE IF NOT EXISTS admins (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   email TEXT NOT NULL,
-  phone TEXT,
-  business_id UUID NOT NULL REFERENCES business(id) ON DELETE CASCADE
+  phone TEXT
 );
 
 CREATE TABLE IF NOT EXISTS staff (

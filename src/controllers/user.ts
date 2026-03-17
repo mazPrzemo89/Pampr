@@ -3,15 +3,27 @@ import { IBusinessService } from "@/services/business.service.js";
 import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
-import { ok } from "@/utils/success.js";
+import { IUserService } from "@/services/user.service.js";
+import { CreateUserDto } from "@/dtos/user.js";
+import { ok, created } from "@/utils/success.js";
 
 export function makeUserController(
+  userService: IUserService,
   businessService: IBusinessService,
   staffService: IStaffService,
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
 ) {
   return {
+    createUser: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const user = await userService.create(req.body as CreateUserDto);
+        created(res, user);
+      } catch (err) {
+        next(err);
+      }
+    },
+
     listBusinesses: async (_req: Request, res: Response, next: NextFunction) => {
       try {
         const businesses = await businessService.listAll();

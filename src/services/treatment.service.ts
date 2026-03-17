@@ -5,7 +5,7 @@ import { ITreatmentRepository } from "@/repositories/interfaces.js";
 export interface ITreatmentService {
   listByCategory(categoryId: string): Promise<Treatment[]>;
   listByBusiness(businessId: string): Promise<Treatment[]>;
-  createForBusiness(businessId: string, data: CreateTreatmentDto): Promise<Treatment>;
+  createForBusiness(businessId: string, categoryId: string, data: CreateTreatmentDto): Promise<Treatment>;
 }
 
 export class TreatmentService implements ITreatmentService {
@@ -21,8 +21,9 @@ export class TreatmentService implements ITreatmentService {
 
   async createForBusiness(
     businessId: string,
+    categoryId: string,
     data: CreateTreatmentDto,
   ): Promise<Treatment> {
-    return this.treatments.create(businessId, data);
+    return this.treatments.create(businessId, categoryId, data);
   }
 }

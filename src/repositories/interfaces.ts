@@ -11,6 +11,7 @@ import { CreateBusinessDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto } from "@/dtos/treatment.js";
+import { CreateUserDto } from "@/dtos/user.js";
 
 export interface IBusinessRepository {
   findAll(): Promise<Business[]>;
@@ -26,6 +27,7 @@ export interface IAdminRepository {
 
 export interface IUserRepository {
   findById(id: string): Promise<User | null>;
+  create(data: CreateUserDto): Promise<User>;
 }
 
 export interface IStaffRepository {
@@ -37,13 +39,14 @@ export interface IStaffRepository {
 
 export interface ITreatmentCategoryRepository {
   findByBusiness(businessId: string): Promise<TreatmentCategory[]>;
+  findById(id: string): Promise<TreatmentCategory | null>;
   create(businessId: string, data: CreateTreatmentCategoryDto): Promise<TreatmentCategory>;
 }
 
 export interface ITreatmentRepository {
   findByCategory(categoryId: string): Promise<Treatment[]>;
   findByBusiness(businessId: string): Promise<Treatment[]>;
-  create(businessId: string, data: CreateTreatmentDto): Promise<Treatment>;
+  create(businessId: string, categoryId: string, data: CreateTreatmentDto): Promise<Treatment>;
 }
 
 export interface IBookingRepository {

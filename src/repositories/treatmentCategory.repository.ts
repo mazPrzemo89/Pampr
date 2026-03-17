@@ -11,6 +11,14 @@ export class TreatmentCategoryRepository implements ITreatmentCategoryRepository
     );
   }
 
+  async findById(id: string): Promise<TreatmentCategory | null> {
+    const [category] = await query<TreatmentCategory>(
+      "SELECT * FROM treatment_category WHERE id = $1",
+      [id],
+    );
+    return category ?? null;
+  }
+
   async create(
     businessId: string,
     data: CreateTreatmentCategoryDto,

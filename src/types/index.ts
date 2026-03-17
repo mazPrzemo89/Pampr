@@ -36,7 +36,7 @@ export interface TreatmentCategory {
 
 export interface Treatment {
   id: string;
-  type: string;
+  name: string;
   business_id: string;
   price: string; // decimal as string to avoid precision loss
   duration: number;
@@ -48,7 +48,7 @@ export interface Booking {
   user_id: string;
   business_id: string;
   staff_id: string;
-  treatment_type: string;
+  treatment_id: string;
   date: string;
   time: string;
   cancelled: boolean;

@@ -5,6 +5,6 @@ export const CreateBusinessDto = z.object({
   email: z.email(),
   phone: z.string(),
   address: z.string(),
-});
+}).strict();
 
 export type CreateBusinessDto = z.infer<typeof CreateBusinessDto>;
