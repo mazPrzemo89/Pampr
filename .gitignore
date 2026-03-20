@@ -2,3 +2,8 @@ node_modules
 pgdata
 dist
 .env
+TODO.md
+migrations.md
+command.md
+schema.md
+pg_cheatsheet.md
