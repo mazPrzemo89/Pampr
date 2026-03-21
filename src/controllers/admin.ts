@@ -30,6 +30,7 @@ export function makeAdminController(
     createBusiness: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);
+        await adminService.checkBusinessLimit(adminId);
         const business = await businessService.create(req.body as CreateBusinessDto);
         await adminService.linkToBusiness(adminId, business.id);
         created(res, business);
@@ -65,8 +66,8 @@ export function makeAdminController(
     listStaff: async (_req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(_req);
-        const admin = await adminService.getById(adminId);
-        const staff = await staffService.listByBusiness(admin.business_id);
+        const businessIds = await adminService.getBusinessIds(adminId);
+        const staff = await staffService.listByBusinessIds(businessIds);
         ok(res, staff);
       } catch (err) {
         next(err);

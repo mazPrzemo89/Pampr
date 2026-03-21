@@ -10,7 +10,7 @@ export interface Admin {
   id: string;
   name: string;
   email: string;
-  business_id: string;
+  business_limit: number;
 }
 
 export interface User {

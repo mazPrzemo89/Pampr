@@ -4,6 +4,7 @@ import { IStaffRepository } from "@/repositories/interfaces.js";
 
 export interface IStaffService {
   listByBusiness(businessId: string): Promise<Staff[]>;
+  listByBusinessIds(businessIds: string[]): Promise<Staff[]>;
   createForBusiness(businessId: string, data: CreateStaffDto): Promise<Staff>;
   getById(id: string): Promise<Staff>;
   deleteById(id: string): Promise<void>;
@@ -14,6 +15,10 @@ export class StaffService implements IStaffService {
 
   async listByBusiness(businessId: string): Promise<Staff[]> {
     return this.staff.findByBusiness(businessId);
+  }
+
+  async listByBusinessIds(businessIds: string[]): Promise<Staff[]> {
+    return this.staff.findByBusinessIds(businessIds);
   }
 
   async createForBusiness(
