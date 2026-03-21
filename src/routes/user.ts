@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireRole } from "@/middleware/auth.js";
 import { validateBody, validateParams } from "@/middleware/validate.js";
-import { BusinessIdParamSnake, CategoryIdParamSnake } from "@/dtos/params.js";
+import { BusinessIdParam, CategoryIdParam } from "@/dtos/params.js";
 import { CreateUserDto } from "@/dtos/user.js";
 import { userController } from "@/container.js";
 
@@ -12,15 +12,15 @@ const router = Router();
 
 router.post("/", validateBody(CreateUserDto), userController.createUser);
 router.get("/business", userController.listBusinesses);
-router.get("/staff/:business_id", validateParams(BusinessIdParamSnake), userController.listStaffForBusiness);
+router.get("/staff/:business_id", validateParams(BusinessIdParam), userController.listStaffForBusiness);
 router.get(
   "/treatment-category/:business_id",
-  validateParams(BusinessIdParamSnake),
+  validateParams(BusinessIdParam),
   userController.listCategoriesForBusiness,
 );
 router.get(
   "/treatments/:category_id",
-  validateParams(CategoryIdParamSnake),
+  validateParams(CategoryIdParam),
   userController.listTreatmentsForCategory,
 );
 

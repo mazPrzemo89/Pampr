@@ -41,7 +41,7 @@ export function makeAdminController(
     createStaff: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);
-        const businessId = req.params.businessId as string;
+        const businessId = req.params.business_id as string;
         await adminService.verifyBusinessAccess(adminId, businessId);
         const staff = await staffService.createForBusiness(businessId, req.body as CreateStaffDto);
         created(res, staff);
@@ -53,7 +53,7 @@ export function makeAdminController(
     deleteStaff: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);
-        const staff = await staffService.getById(req.params.staffId as string);
+        const staff = await staffService.getById(req.params.staff_id as string);
         await adminService.verifyBusinessAccess(adminId, staff.business_id);
         await staffService.deleteById(staff.id);
         res.status(204).send();
@@ -80,7 +80,7 @@ export function makeAdminController(
     ) => {
       try {
         const adminId = getAdminId(req);
-        const businessId = req.params.businessId as string;
+        const businessId = req.params.business_id as string;
         await adminService.verifyBusinessAccess(adminId, businessId);
         const category = await categoryService.createForBusiness(
           businessId,
@@ -99,8 +99,8 @@ export function makeAdminController(
     ) => {
       try {
         const adminId = getAdminId(req);
-        const businessId = req.params.businessId as string;
-        const categoryId = req.params.categoryId as string;
+        const businessId = req.params.business_id as string;
+        const categoryId = req.params.category_id as string;
         await adminService.verifyBusinessAccess(adminId, businessId);
         const category = await categoryService.getById(categoryId);
         if (category.business_id !== businessId) {

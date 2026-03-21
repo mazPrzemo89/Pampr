@@ -26,10 +26,10 @@ router.post(
 );
 
 // Staff
-router.delete("/staff/:staffId", validateParams(StaffIdParam), adminController.deleteStaff);
+router.delete("/staff/:staff_id", validateParams(StaffIdParam), adminController.deleteStaff);
 router.get("/staff", adminController.listStaff);
 router.post(
-  "/business/:businessId/staff",
+  "/business/:business_id/staff",
   validateParams(BusinessIdParam),
   validateBody(CreateStaffDto),
   adminController.createStaff,
@@ -37,7 +37,7 @@ router.post(
 
 // Treatment categories
 router.post(
-  "/business/:businessId/treatment-category",
+  "/business/:business_id/treatment-category",
   validateParams(BusinessIdParam),
   validateBody(CreateTreatmentCategoryDto),
   adminController.createTreatmentCategory,
@@ -45,7 +45,7 @@ router.post(
 
 // Treatments
 router.post(
-  "/business/:businessId/:categoryId/treatment",
+  "/business/:business_id/:category_id/treatment",
   validateParams(BusinessAndCategoryParams),
   validateBody(CreateTreatmentDto),
   adminController.createTreatment,
