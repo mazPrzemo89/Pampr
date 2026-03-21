@@ -18,7 +18,7 @@ const router = Router();
 router.use(requireRole("admin"));
 
 // Business
-router.get("/business", adminController.listBusinesses);
+//router.get("/business", adminController.listBusinesses);
 router.post(
   "/business",
   validateBody(CreateBusinessDto),
