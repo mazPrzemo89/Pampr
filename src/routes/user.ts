@@ -11,8 +11,12 @@ const router = Router();
 // router.use(requireRole("user"));
 
 router.post("/", validateBody(CreateUserDto), userController.createUser);
-router.get("/business", userController.listBusinesses);
-router.get("/staff/:business_id", validateParams(BusinessIdParam), userController.listStaffForBusiness);
+//router.get("/business", userController.listBusinesses);
+router.get(
+  "/staff/:business_id",
+  validateParams(BusinessIdParam),
+  userController.listStaffForBusiness,
+);
 router.get(
   "/treatment-category/:business_id",
   validateParams(BusinessIdParam),
