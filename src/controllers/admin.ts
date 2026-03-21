@@ -27,6 +27,28 @@ export function makeAdminController(
   }
 
   return {
+    listBusinesses: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const businesses = await businessService.listByAdmin(adminId);
+        ok(res, businesses);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    listStaffForBusiness: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const staff = await staffService.listByBusiness(businessId);
+        ok(res, staff);
+      } catch (err) {
+        next(err);
+      }
+    },
+
     createBusiness: async (req: Request, res: Response, next: NextFunction) => {
       try {
         const adminId = getAdminId(req);

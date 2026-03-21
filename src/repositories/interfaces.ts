@@ -15,6 +15,7 @@ import { CreateUserDto } from "@/dtos/user.js";
 
 export interface IBusinessRepository {
   findAll(): Promise<Business[]>;
+  findByAdminId(adminId: string): Promise<Business[]>;
   findById(id: string): Promise<Business | null>;
   create(data: CreateBusinessDto): Promise<Business>;
 }

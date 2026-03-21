@@ -8,6 +8,16 @@ export class BusinessRepository implements IBusinessRepository {
     return query<Business>("SELECT * FROM business ORDER BY name");
   }
 
+  async findByAdminId(adminId: string): Promise<Business[]> {
+    return query<Business>(
+      `SELECT b.* FROM business_admin ba
+       RIGHT JOIN business b ON b.id = ba.business_id
+       WHERE ba.admin_id = $1
+       ORDER BY b.name`,
+      [adminId],
+    );
+  }
+
   async findById(id: string): Promise<Business | null> {
     const [business] = await query<Business>(
       "SELECT * FROM business WHERE id = $1",
@@ -21,12 +31,7 @@ export class BusinessRepository implements IBusinessRepository {
       `INSERT INTO business (name, email, phone, address)
        VALUES ($1, $2, $3, $4)
        RETURNING *`,
-      [
-        data.name,
-        data.email,
-        data.phone ?? null,
-        data.address ?? null,
-      ],
+      [data.name, data.email, data.phone ?? null, data.address ?? null],
     );
     return business;
   }

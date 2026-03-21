@@ -10,7 +10,7 @@ import {
   StaffIdParam,
   BusinessAndCategoryParams,
 } from "@/dtos/params.js";
-import { businessController, adminController } from "@/container.js";
+import { adminController } from "@/container.js";
 
 const router = Router();
 
@@ -18,7 +18,7 @@ const router = Router();
 router.use(requireRole("admin"));
 
 // Business
-router.get("/business", businessController.listBusinesses);
+router.get("/business", adminController.listBusinesses);
 router.post(
   "/business",
   validateBody(CreateBusinessDto),
@@ -26,8 +26,17 @@ router.post(
 );
 
 // Staff
-router.delete("/staff/:staff_id", validateParams(StaffIdParam), adminController.deleteStaff);
+router.delete(
+  "/staff/:staff_id",
+  validateParams(StaffIdParam),
+  adminController.deleteStaff,
+);
 router.get("/staff", adminController.listStaff);
+router.get(
+  "/business/:business_id/staff",
+  validateParams(BusinessIdParam),
+  adminController.listStaffForBusiness,
+);
 router.post(
   "/business/:business_id/staff",
   validateParams(BusinessIdParam),
