@@ -15,6 +15,7 @@ import { CreateUserDto } from "@/dtos/user.js";
 
 export interface IBusinessRepository {
   findAll(): Promise<Business[]>;
+  findByAdminId(adminId: string): Promise<Business[]>;
   findById(id: string): Promise<Business | null>;
   create(data: CreateBusinessDto): Promise<Business>;
 }
@@ -23,6 +24,8 @@ export interface IAdminRepository {
   findById(id: string): Promise<Admin | null>;
   linkToBusiness(adminId: string, businessId: string): Promise<void>;
   isLinkedToBusiness(adminId: string, businessId: string): Promise<boolean>;
+  countBusinesses(adminId: string): Promise<number>;
+  findBusinessIds(adminId: string): Promise<string[]>;
 }
 
 export interface IUserRepository {
@@ -32,6 +35,7 @@ export interface IUserRepository {
 
 export interface IStaffRepository {
   findByBusiness(businessId: string): Promise<Staff[]>;
+  findByBusinessIds(businessIds: string[]): Promise<Staff[]>;
   findById(id: string): Promise<Staff | null>;
   create(businessId: string, data: CreateStaffDto): Promise<Staff>;
   deleteById(id: string): Promise<void>;

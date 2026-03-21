@@ -24,4 +24,20 @@ export class AdminRepository implements IAdminRepository {
     );
     return row.exists;
   }
+
+  async countBusinesses(adminId: string): Promise<number> {
+    const [row] = await query<{ count: string }>(
+      "SELECT COUNT(*) AS count FROM business_admin WHERE admin_id = $1",
+      [adminId],
+    );
+    return parseInt(row.count, 10);
+  }
+
+  async findBusinessIds(adminId: string): Promise<string[]> {
+    const rows = await query<{ business_id: string }>(
+      "SELECT business_id FROM business_admin WHERE admin_id = $1",
+      [adminId],
+    );
+    return rows.map((r) => r.business_id);
+  }
 }

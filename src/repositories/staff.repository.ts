@@ -10,6 +10,14 @@ export class StaffRepository implements IStaffRepository {
     ]);
   }
 
+  async findByBusinessIds(businessIds: string[]): Promise<Staff[]> {
+    if (businessIds.length === 0) return [];
+    return query<Staff>(
+      "SELECT * FROM staff WHERE business_id = ANY($1) ORDER BY name",
+      [businessIds],
+    );
+  }
+
   async findById(id: string): Promise<Staff | null> {
     const [staff] = await query<Staff>("SELECT * FROM staff WHERE id = $1", [id]);
     return staff ?? null;
