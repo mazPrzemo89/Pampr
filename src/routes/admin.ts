@@ -1,10 +1,15 @@
 import { Router } from "express";
-import { validateBody } from "@/middleware/validate.js";
+import { validateBody, validateParams } from "@/middleware/validate.js";
 import { requireRole } from "@/middleware/auth.js";
 import { CreateBusinessDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto } from "@/dtos/treatment.js";
+import {
+  BusinessIdParam,
+  StaffIdParam,
+  BusinessAndCategoryParams,
+} from "@/dtos/params.js";
 import { businessController, adminController } from "@/container.js";
 
 const router = Router();
@@ -21,10 +26,11 @@ router.post(
 );
 
 // Staff
-router.delete("/staff/:staffId", adminController.deleteStaff);
+router.delete("/staff/:staffId", validateParams(StaffIdParam), adminController.deleteStaff);
 router.get("/staff", adminController.listStaff);
 router.post(
   "/business/:businessId/staff",
+  validateParams(BusinessIdParam),
   validateBody(CreateStaffDto),
   adminController.createStaff,
 );
@@ -32,6 +38,7 @@ router.post(
 // Treatment categories
 router.post(
   "/business/:businessId/treatment-category",
+  validateParams(BusinessIdParam),
   validateBody(CreateTreatmentCategoryDto),
   adminController.createTreatmentCategory,
 );
@@ -39,6 +46,7 @@ router.post(
 // Treatments
 router.post(
   "/business/:businessId/:categoryId/treatment",
+  validateParams(BusinessAndCategoryParams),
   validateBody(CreateTreatmentDto),
   adminController.createTreatment,
 );
