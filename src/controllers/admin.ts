@@ -4,12 +4,13 @@ import { IAdminService } from "@/services/admin.service.js";
 import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
-import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { ok, created } from "@/utils/success.js";
 import { IBusinessService } from "@/services/business.service.js";
+import { IBookingService } from "@/services/booking.service.js";
 
 export function makeAdminController(
   adminService: IAdminService,
@@ -17,6 +18,7 @@ export function makeAdminController(
   staffService: IStaffService,
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
+  bookingService: IBookingService,
 ) {
   function getAdminId(req: Request): string {
     const adminId = req.auth?.id;
@@ -183,6 +185,34 @@ export function makeAdminController(
           req.body as UpdateTreatmentDto,
         );
         ok(res, updated);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    setOpeningTimes: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const business = await businessService.setOpeningTimes(businessId, req.body as SetOpeningTimesDto);
+        ok(res, business);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    listBookingsForBusiness: async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const bookings = await bookingService.listByBusiness(businessId);
+        ok(res, bookings);
       } catch (err) {
         next(err);
       }

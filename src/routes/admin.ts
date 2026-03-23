@@ -11,7 +11,7 @@ import {
   BusinessAndCategoryParams,
   BusinessCategoryAndTreatmentParams,
 } from "@/dtos/params.js";
-import { UpdateBusinessDto } from "@/dtos/business.js";
+import { UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
 import { UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { adminController } from "@/container.js";
@@ -34,6 +34,12 @@ router.put(
   validateBody(UpdateBusinessDto),
   adminController.updateBusiness,
 );
+router.put(
+  "/business/:business_id/opening-times",
+  validateParams(BusinessIdParam),
+  validateBody(SetOpeningTimesDto),
+  adminController.setOpeningTimes,
+);
 
 // Staff
 router.delete(
@@ -46,6 +52,11 @@ router.get(
   "/business/:business_id/staff",
   validateParams(BusinessIdParam),
   adminController.listStaffForBusiness,
+);
+router.get(
+  "/business/:business_id/bookings",
+  validateParams(BusinessIdParam),
+  adminController.listBookingsForBusiness,
 );
 router.post(
   "/business/:business_id/staff",

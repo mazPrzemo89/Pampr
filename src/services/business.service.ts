@@ -1,5 +1,5 @@
 import { Business } from "@/types/index.js";
-import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
 import { IBusinessRepository } from "@/repositories/interfaces.js";
 import { AppError } from "@/middleware/error.js";
 
@@ -9,6 +9,7 @@ export interface IBusinessService {
   getById(id: string): Promise<Business>;
   create(data: CreateBusinessDto): Promise<Business>;
   update(id: string, data: UpdateBusinessDto): Promise<Business>;
+  setOpeningTimes(id: string, data: SetOpeningTimesDto): Promise<Business>;
 }
 
 export class BusinessService implements IBusinessService {
@@ -34,5 +35,9 @@ export class BusinessService implements IBusinessService {
 
   async update(id: string, data: UpdateBusinessDto): Promise<Business> {
     return this.businesses.update(id, data);
+  }
+
+  async setOpeningTimes(id: string, data: SetOpeningTimesDto): Promise<Business> {
+    return this.businesses.setOpeningTimes(id, data);
   }
 }

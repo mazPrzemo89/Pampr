@@ -7,7 +7,7 @@ import {
   TreatmentCategory,
   User,
 } from "@/types/index.js";
-import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
@@ -19,6 +19,7 @@ export interface IBusinessRepository {
   findById(id: string): Promise<Business | null>;
   create(data: CreateBusinessDto): Promise<Business>;
   update(id: string, data: UpdateBusinessDto): Promise<Business>;
+  setOpeningTimes(id: string, data: SetOpeningTimesDto): Promise<Business>;
 }
 
 export interface IAdminRepository {

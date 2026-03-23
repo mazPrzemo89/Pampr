@@ -1,9 +1,17 @@
+export interface DaySchedule {
+  working: boolean;
+  time: string | null;
+}
+
+export type OpeningTimes = Record<string, DaySchedule>;
+
 export interface Business {
   id: string;
   name: string;
   email: string;
   phone: string;
   address: string;
+  opening_times: OpeningTimes | null;
 }
 
 export interface Admin {
