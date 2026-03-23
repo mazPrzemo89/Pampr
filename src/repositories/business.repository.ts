@@ -1,6 +1,6 @@
 import { query } from "@/db/index.js";
 import { Business } from "@/types/index.js";
-import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
 import { IBusinessRepository } from "@/repositories/interfaces.js";
 
 export class BusinessRepository implements IBusinessRepository {
@@ -32,6 +32,14 @@ export class BusinessRepository implements IBusinessRepository {
        VALUES ($1, $2, $3, $4)
        RETURNING *`,
       [data.name, data.email, data.phone ?? null, data.address ?? null],
+    );
+    return business;
+  }
+
+  async setOpeningTimes(id: string, data: SetOpeningTimesDto): Promise<Business> {
+    const [business] = await query<Business>(
+      `UPDATE business SET opening_times = $1 WHERE id = $2 RETURNING *`,
+      [JSON.stringify(data), id],
     );
     return business;
   }

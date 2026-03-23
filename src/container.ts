@@ -40,6 +40,7 @@ export const adminController = makeAdminController(
   staffService,
   categoryService,
   treatmentService,
+  bookingService,
 );
 export const userController = makeUserController(
   userService,
