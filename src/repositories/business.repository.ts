@@ -1,6 +1,6 @@
 import { query } from "@/db/index.js";
 import { Business } from "@/types/index.js";
-import { CreateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
 import { IBusinessRepository } from "@/repositories/interfaces.js";
 
 export class BusinessRepository implements IBusinessRepository {
@@ -32,6 +32,27 @@ export class BusinessRepository implements IBusinessRepository {
        VALUES ($1, $2, $3, $4)
        RETURNING *`,
       [data.name, data.email, data.phone ?? null, data.address ?? null],
+    );
+    return business;
+  }
+
+  async update(id: string, data: UpdateBusinessDto): Promise<Business> {
+    const [business] = await query<Business>(
+      `UPDATE business
+       SET name = COALESCE($1, name),
+           email = COALESCE($2, email),
+           phone = COALESCE($3, phone),
+           address = COALESCE($4, address),
+           opening_times = COALESCE($5, opening_times)
+       WHERE id = $6 RETURNING *`,
+      [
+        data.name ?? null,
+        data.email ?? null,
+        data.phone ?? null,
+        data.address ?? null,
+        data.opening_times ?? null,
+        id,
+      ],
     );
     return business;
   }

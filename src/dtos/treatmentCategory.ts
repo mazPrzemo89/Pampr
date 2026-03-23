@@ -9,3 +9,6 @@ export const CreateTreatmentCategoryDto = z
 export type CreateTreatmentCategoryDto = z.infer<
   typeof CreateTreatmentCategoryDto
 >;
+
+export const UpdateTreatmentCategoryDto = CreateTreatmentCategoryDto.partial();
+export type UpdateTreatmentCategoryDto = z.infer<typeof UpdateTreatmentCategoryDto>;

@@ -1,5 +1,5 @@
 import { TreatmentCategory } from "@/types/index.js";
-import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { ITreatmentCategoryRepository } from "@/repositories/interfaces.js";
 import { AppError } from "@/middleware/error.js";
 
@@ -10,6 +10,7 @@ export interface ITreatmentCategoryService {
     businessId: string,
     data: CreateTreatmentCategoryDto,
   ): Promise<TreatmentCategory>;
+  update(id: string, data: UpdateTreatmentCategoryDto): Promise<TreatmentCategory>;
 }
 
 export class TreatmentCategoryService implements ITreatmentCategoryService {
@@ -30,5 +31,9 @@ export class TreatmentCategoryService implements ITreatmentCategoryService {
     data: CreateTreatmentCategoryDto,
   ): Promise<TreatmentCategory> {
     return this.categories.create(businessId, data);
+  }
+
+  async update(id: string, data: UpdateTreatmentCategoryDto): Promise<TreatmentCategory> {
+    return this.categories.update(id, data);
   }
 }

@@ -7,10 +7,10 @@ import {
   TreatmentCategory,
   User,
 } from "@/types/index.js";
-import { CreateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
-import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
-import { CreateTreatmentDto } from "@/dtos/treatment.js";
+import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { CreateUserDto } from "@/dtos/user.js";
 
 export interface IBusinessRepository {
@@ -18,6 +18,7 @@ export interface IBusinessRepository {
   findByAdminId(adminId: string): Promise<Business[]>;
   findById(id: string): Promise<Business | null>;
   create(data: CreateBusinessDto): Promise<Business>;
+  update(id: string, data: UpdateBusinessDto): Promise<Business>;
 }
 
 export interface IAdminRepository {
@@ -45,12 +46,15 @@ export interface ITreatmentCategoryRepository {
   findByBusiness(businessId: string): Promise<TreatmentCategory[]>;
   findById(id: string): Promise<TreatmentCategory | null>;
   create(businessId: string, data: CreateTreatmentCategoryDto): Promise<TreatmentCategory>;
+  update(id: string, data: UpdateTreatmentCategoryDto): Promise<TreatmentCategory>;
 }
 
 export interface ITreatmentRepository {
   findByCategory(categoryId: string): Promise<Treatment[]>;
   findByBusiness(businessId: string): Promise<Treatment[]>;
+  findById(id: string): Promise<Treatment | null>;
   create(businessId: string, categoryId: string, data: CreateTreatmentDto): Promise<Treatment>;
+  update(id: string, data: UpdateTreatmentDto): Promise<Treatment>;
 }
 
 export interface IBookingRepository {

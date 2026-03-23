@@ -9,3 +9,6 @@ export const CreateTreatmentDto = z
   .strict();
 
 export type CreateTreatmentDto = z.infer<typeof CreateTreatmentDto>;
+
+export const UpdateTreatmentDto = CreateTreatmentDto.partial();
+export type UpdateTreatmentDto = z.infer<typeof UpdateTreatmentDto>;
