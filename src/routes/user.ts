@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireRole } from "@/middleware/auth.js";
 import { validateBody, validateParams } from "@/middleware/validate.js";
-import { BusinessIdParam, CategoryIdParam } from "@/dtos/params.js";
+import { BusinessIdParam, CategoryIdParam, AvailabilityParams } from "@/dtos/params.js";
 import { CreateUserDto } from "@/dtos/user.js";
 import { userController } from "@/container.js";
 
@@ -26,6 +26,11 @@ router.get(
   "/treatments/:category_id",
   validateParams(CategoryIdParam),
   userController.listTreatmentsForCategory,
+);
+router.get(
+  "/available-times/:staff_id/:treatment_id/:date",
+  validateParams(AvailabilityParams),
+  userController.getAvailableTimes,
 );
 
 export default router;

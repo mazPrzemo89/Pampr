@@ -4,6 +4,7 @@ import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { IUserService } from "@/services/user.service.js";
+import { IAvailabilityService } from "@/services/availability.service.js";
 import { CreateUserDto } from "@/dtos/user.js";
 import { ok, created } from "@/utils/success.js";
 
@@ -13,6 +14,7 @@ export function makeUserController(
   staffService: IStaffService,
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
+  availabilityService: IAvailabilityService,
 ) {
   return {
     createUser: async (req: Request, res: Response, next: NextFunction) => {
@@ -71,6 +73,19 @@ export function makeUserController(
           req.params.category_id,
         );
         ok(res, treatments);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    getAvailableTimes: async (req: Request<{ staff_id: string; treatment_id: string; date: string }>, res: Response, next: NextFunction) => {
+      try {
+        const slots = await availabilityService.getAvailableSlots(
+          req.params.staff_id,
+          req.params.treatment_id,
+          req.params.date,
+        );
+        ok(res, slots);
       } catch (err) {
         next(err);
       }

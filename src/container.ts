@@ -16,6 +16,7 @@ import { makeAdminController } from "@/controllers/admin.js";
 import { makeBusinessController } from "@/controllers/business.js";
 import { makeStaffController } from "@/controllers/staff.js";
 import { makeUserController } from "@/controllers/user.js";
+import { AvailabilityService } from "@/services/availability.service.js";
 
 const businessRepo = new BusinessRepository();
 const adminRepo = new AdminRepository();
@@ -32,6 +33,7 @@ const staffService = new StaffService(staffRepo);
 const categoryService = new TreatmentCategoryService(categoryRepo);
 const treatmentService = new TreatmentService(treatmentRepo);
 const bookingService = new BookingService(bookingRepo, staffRepo);
+const availabilityService = new AvailabilityService(staffService, businessService, treatmentService, bookingService);
 
 export const businessController = makeBusinessController(businessService);
 export const adminController = makeAdminController(
@@ -48,6 +50,7 @@ export const userController = makeUserController(
   staffService,
   categoryService,
   treatmentService,
+  availabilityService,
 );
 export const staffController = makeStaffController(
   businessService,
