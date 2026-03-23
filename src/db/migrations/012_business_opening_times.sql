@@ -1,0 +1,1 @@
+ALTER TABLE business ADD COLUMN "opening_times" JSON;
