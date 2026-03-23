@@ -6,6 +6,7 @@ import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { IBookingService } from "@/services/booking.service.js";
 import { ok } from "@/utils/success.js";
+import { SetWorkingTimesDto } from "@/dtos/staff.js";
 
 export function makeStaffController(
   businessService: IBusinessService,
@@ -49,6 +50,16 @@ export function makeStaffController(
         const staff = await staffService.getById(staffId);
         const treatments = await treatmentService.listByBusiness(staff.business_id);
         ok(res, treatments);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    setWorkingTimes: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const staffId = getStaffId(req);
+        const staff = await staffService.setWorkingTimes(staffId, req.body as SetWorkingTimesDto);
+        ok(res, staff);
       } catch (err) {
         next(err);
       }

@@ -1,5 +1,5 @@
 import { Staff } from "@/types/index.js";
-import { CreateStaffDto } from "@/dtos/staff.js";
+import { CreateStaffDto, SetWorkingTimesDto } from "@/dtos/staff.js";
 import { IStaffRepository } from "@/repositories/interfaces.js";
 
 export interface IStaffService {
@@ -8,6 +8,7 @@ export interface IStaffService {
   createForBusiness(businessId: string, data: CreateStaffDto): Promise<Staff>;
   getById(id: string): Promise<Staff>;
   deleteById(id: string): Promise<void>;
+  setWorkingTimes(id: string, data: SetWorkingTimesDto): Promise<Staff>;
 }
 
 export class StaffService implements IStaffService {
@@ -36,5 +37,9 @@ export class StaffService implements IStaffService {
 
   async deleteById(id: string): Promise<void> {
     await this.staff.deleteById(id);
+  }
+
+  async setWorkingTimes(id: string, data: SetWorkingTimesDto): Promise<Staff> {
+    return this.staff.setWorkingTimes(id, data);
   }
 }

@@ -5,6 +5,7 @@ import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
+import { SetWorkingTimesDto } from "@/dtos/staff.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
@@ -184,6 +185,19 @@ export function makeAdminController(
           treatmentId,
           req.body as UpdateTreatmentDto,
         );
+        ok(res, updated);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    setStaffWorkingTimes: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const staffId = req.params.staff_id as string;
+        const staff = await staffService.getById(staffId);
+        await adminService.verifyBusinessAccess(adminId, staff.business_id);
+        const updated = await staffService.setWorkingTimes(staffId, req.body as SetWorkingTimesDto);
         ok(res, updated);
       } catch (err) {
         next(err);

@@ -34,6 +34,7 @@ export interface Staff {
   email: string;
   phone: string | null;
   business_id: string;
+  working_times: OpeningTimes | null;
 }
 
 export interface TreatmentCategory {
