@@ -1,0 +1,6 @@
+ALTER TABLE staff ADD COLUMN "days" TEXT;
+ALTER TABLE staff ADD COLUMN "times" TEXT;
+ALTER TABLE staff ADD COLUMN "breaks" TEXT;
+ALTER TABLE staff ADD COLUMN "extra_availability" TEXT;
+ALTER TABLE staff ADD COLUMN "holiday_start" TIMESTAMPTZ;
+ALTER TABLE staff ADD COLUMN "holiday_end" TIMESTAMPTZ;
