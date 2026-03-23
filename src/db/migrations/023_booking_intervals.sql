@@ -1,0 +1,1 @@
+ALTER TABLE booking ADD COLUMN intervals INT CHECK (intervals <= 100);
