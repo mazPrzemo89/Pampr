@@ -1,0 +1,5 @@
+ALTER TABLE booking DROP COLUMN "date";
+ALTER TABLE booking DROP COLUMN "time";
+
+ALTER TABLE booking ADD created_at TIMESTAMPTZ DEFAULT NOW();
+ALTER TABLE booking ADD "time" TIMESTAMPTZ;
