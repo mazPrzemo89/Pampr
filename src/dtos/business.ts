@@ -8,3 +8,6 @@ export const CreateBusinessDto = z.object({
 }).strict();
 
 export type CreateBusinessDto = z.infer<typeof CreateBusinessDto>;
+
+export const UpdateBusinessDto = CreateBusinessDto;
+export type UpdateBusinessDto = CreateBusinessDto;

@@ -9,7 +9,11 @@ import {
   BusinessIdParam,
   StaffIdParam,
   BusinessAndCategoryParams,
+  BusinessCategoryAndTreatmentParams,
 } from "@/dtos/params.js";
+import { UpdateBusinessDto } from "@/dtos/business.js";
+import { UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { adminController } from "@/container.js";
 
 const router = Router();
@@ -23,6 +27,12 @@ router.post(
   "/business",
   validateBody(CreateBusinessDto),
   adminController.createBusiness,
+);
+router.put(
+  "/business/:business_id",
+  validateParams(BusinessIdParam),
+  validateBody(UpdateBusinessDto),
+  adminController.updateBusiness,
 );
 
 // Staff
@@ -51,6 +61,12 @@ router.post(
   validateBody(CreateTreatmentCategoryDto),
   adminController.createTreatmentCategory,
 );
+router.put(
+  "/business/:business_id/treatment-category/:category_id",
+  validateParams(BusinessAndCategoryParams),
+  validateBody(UpdateTreatmentCategoryDto),
+  adminController.updateTreatmentCategory,
+);
 
 // Treatments
 router.post(
@@ -58,6 +74,12 @@ router.post(
   validateParams(BusinessAndCategoryParams),
   validateBody(CreateTreatmentDto),
   adminController.createTreatment,
+);
+router.put(
+  "/business/:business_id/:category_id/:treatment_id",
+  validateParams(BusinessCategoryAndTreatmentParams),
+  validateBody(UpdateTreatmentDto),
+  adminController.updateTreatment,
 );
 
 export default router;

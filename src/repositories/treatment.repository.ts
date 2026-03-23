@@ -1,6 +1,6 @@
 import { query } from "@/db/index.js";
 import { Treatment } from "@/types/index.js";
-import { CreateTreatmentDto } from "@/dtos/treatment.js";
+import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { ITreatmentRepository } from "@/repositories/interfaces.js";
 
 export class TreatmentRepository implements ITreatmentRepository {
@@ -18,12 +18,28 @@ export class TreatmentRepository implements ITreatmentRepository {
     );
   }
 
+  async findById(id: string): Promise<Treatment | null> {
+    const [treatment] = await query<Treatment>(
+      "SELECT * FROM treatment WHERE id = $1",
+      [id],
+    );
+    return treatment ?? null;
+  }
+
   async create(businessId: string, categoryId: string, data: CreateTreatmentDto): Promise<Treatment> {
     const [treatment] = await query<Treatment>(
       `INSERT INTO treatment (name, business_id, price, duration, category_id)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING *`,
       [data.name, businessId, data.price, data.duration, categoryId],
+    );
+    return treatment;
+  }
+
+  async update(id: string, data: UpdateTreatmentDto): Promise<Treatment> {
+    const [treatment] = await query<Treatment>(
+      `UPDATE treatment SET name = $1, price = $2, duration = $3 WHERE id = $4 RETURNING *`,
+      [data.name, data.price, data.duration, id],
     );
     return treatment;
   }

@@ -1,6 +1,6 @@
 import { query } from "@/db/index.js";
 import { TreatmentCategory } from "@/types/index.js";
-import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { ITreatmentCategoryRepository } from "@/repositories/interfaces.js";
 
 export class TreatmentCategoryRepository implements ITreatmentCategoryRepository {
@@ -28,6 +28,14 @@ export class TreatmentCategoryRepository implements ITreatmentCategoryRepository
        VALUES ($1, $2)
        RETURNING *`,
       [data.name, businessId],
+    );
+    return category;
+  }
+
+  async update(id: string, data: UpdateTreatmentCategoryDto): Promise<TreatmentCategory> {
+    const [category] = await query<TreatmentCategory>(
+      `UPDATE treatment_category SET name = $1 WHERE id = $2 RETURNING *`,
+      [data.name, id],
     );
     return category;
   }

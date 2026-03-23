@@ -4,10 +4,10 @@ import { IAdminService } from "@/services/admin.service.js";
 import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
-import { CreateBusinessDto } from "@/dtos/business.js";
+import { CreateBusinessDto, UpdateBusinessDto } from "@/dtos/business.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
-import { CreateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
-import { CreateTreatmentDto } from "@/dtos/treatment.js";
+import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
+import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { ok, created } from "@/utils/success.js";
 import { IBusinessService } from "@/services/business.service.js";
 
@@ -119,6 +119,70 @@ export function makeAdminController(
           req.body as CreateTreatmentCategoryDto,
         );
         created(res, category);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    updateBusiness: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const business = await businessService.update(
+          businessId,
+          req.body as UpdateBusinessDto,
+        );
+        ok(res, business);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    updateTreatmentCategory: async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        const categoryId = req.params.category_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const category = await categoryService.getById(categoryId);
+        if (category.business_id !== businessId) {
+          throw new AppError(403, "Forbidden");
+        }
+        const updated = await categoryService.update(
+          categoryId,
+          req.body as UpdateTreatmentCategoryDto,
+        );
+        ok(res, updated);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    updateTreatment: async (
+      req: Request,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      try {
+        const adminId = getAdminId(req);
+        const businessId = req.params.business_id as string;
+        const categoryId = req.params.category_id as string;
+        const treatmentId = req.params.treatment_id as string;
+        await adminService.verifyBusinessAccess(adminId, businessId);
+        const treatment = await treatmentService.getById(treatmentId);
+        if (treatment.business_id !== businessId || treatment.category_id !== categoryId) {
+          throw new AppError(403, "Forbidden");
+        }
+        const updated = await treatmentService.update(
+          treatmentId,
+          req.body as UpdateTreatmentDto,
+        );
+        ok(res, updated);
       } catch (err) {
         next(err);
       }
