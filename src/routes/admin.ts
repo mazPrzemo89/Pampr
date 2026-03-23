@@ -12,6 +12,7 @@ import {
   BusinessCategoryAndTreatmentParams,
 } from "@/dtos/params.js";
 import { UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
+import { SetWorkingTimesDto } from "@/dtos/staff.js";
 import { UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { adminController } from "@/container.js";
@@ -39,6 +40,14 @@ router.put(
   validateParams(BusinessIdParam),
   validateBody(SetOpeningTimesDto),
   adminController.setOpeningTimes,
+);
+
+// Staff working times
+router.put(
+  "/staff/:staff_id/working-times",
+  validateParams(StaffIdParam),
+  validateBody(SetWorkingTimesDto),
+  adminController.setStaffWorkingTimes,
 );
 
 // Staff

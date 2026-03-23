@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { requireRole } from "@/middleware/auth.js";
-import { validateParams } from "@/middleware/validate.js";
+import { validateParams, validateBody } from "@/middleware/validate.js";
 import { BusinessIdParam } from "@/dtos/params.js";
+import { SetWorkingTimesDto } from "@/dtos/staff.js";
 import { staffController } from "@/container.js";
 
 const router = Router();
@@ -16,6 +17,11 @@ router.get(
   "/bookings/:business_id",
   validateParams(BusinessIdParam),
   staffController.listBookingsForBusiness,
+);
+router.put(
+  "/working-times",
+  validateBody(SetWorkingTimesDto),
+  staffController.setWorkingTimes,
 );
 
 export default router;
