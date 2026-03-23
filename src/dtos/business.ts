@@ -9,5 +9,5 @@ export const CreateBusinessDto = z.object({
 
 export type CreateBusinessDto = z.infer<typeof CreateBusinessDto>;
 
-export const UpdateBusinessDto = CreateBusinessDto;
-export type UpdateBusinessDto = CreateBusinessDto;
+export const UpdateBusinessDto = CreateBusinessDto.partial();
+export type UpdateBusinessDto = z.infer<typeof UpdateBusinessDto>;

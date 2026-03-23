@@ -38,8 +38,12 @@ export class TreatmentRepository implements ITreatmentRepository {
 
   async update(id: string, data: UpdateTreatmentDto): Promise<Treatment> {
     const [treatment] = await query<Treatment>(
-      `UPDATE treatment SET name = $1, price = $2, duration = $3 WHERE id = $4 RETURNING *`,
-      [data.name, data.price, data.duration, id],
+      `UPDATE treatment
+       SET name = COALESCE($1, name),
+           price = COALESCE($2, price),
+           duration = COALESCE($3, duration)
+       WHERE id = $4 RETURNING *`,
+      [data.name ?? null, data.price ?? null, data.duration ?? null, id],
     );
     return treatment;
   }

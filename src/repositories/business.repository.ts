@@ -38,9 +38,13 @@ export class BusinessRepository implements IBusinessRepository {
 
   async update(id: string, data: UpdateBusinessDto): Promise<Business> {
     const [business] = await query<Business>(
-      `UPDATE business SET name = $1, email = $2, phone = $3, address = $4
+      `UPDATE business
+       SET name = COALESCE($1, name),
+           email = COALESCE($2, email),
+           phone = COALESCE($3, phone),
+           address = COALESCE($4, address)
        WHERE id = $5 RETURNING *`,
-      [data.name, data.email, data.phone, data.address, id],
+      [data.name ?? null, data.email ?? null, data.phone ?? null, data.address ?? null, id],
     );
     return business;
   }

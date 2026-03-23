@@ -10,5 +10,5 @@ export const CreateTreatmentDto = z
 
 export type CreateTreatmentDto = z.infer<typeof CreateTreatmentDto>;
 
-export const UpdateTreatmentDto = CreateTreatmentDto;
-export type UpdateTreatmentDto = CreateTreatmentDto;
+export const UpdateTreatmentDto = CreateTreatmentDto.partial();
+export type UpdateTreatmentDto = z.infer<typeof UpdateTreatmentDto>;

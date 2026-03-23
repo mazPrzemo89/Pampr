@@ -34,8 +34,10 @@ export class TreatmentCategoryRepository implements ITreatmentCategoryRepository
 
   async update(id: string, data: UpdateTreatmentCategoryDto): Promise<TreatmentCategory> {
     const [category] = await query<TreatmentCategory>(
-      `UPDATE treatment_category SET name = $1 WHERE id = $2 RETURNING *`,
-      [data.name, id],
+      `UPDATE treatment_category
+       SET name = COALESCE($1, name)
+       WHERE id = $2 RETURNING *`,
+      [data.name ?? null, id],
     );
     return category;
   }
