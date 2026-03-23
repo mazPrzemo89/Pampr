@@ -27,7 +27,6 @@ export const CreateBusinessDto = z
     email: z.email(),
     phone: z.string(),
     address: z.string(),
-    opening_times: z.string(),
   })
   .strict();
 
