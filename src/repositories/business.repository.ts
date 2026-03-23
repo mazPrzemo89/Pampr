@@ -42,9 +42,17 @@ export class BusinessRepository implements IBusinessRepository {
        SET name = COALESCE($1, name),
            email = COALESCE($2, email),
            phone = COALESCE($3, phone),
-           address = COALESCE($4, address)
-       WHERE id = $5 RETURNING *`,
-      [data.name ?? null, data.email ?? null, data.phone ?? null, data.address ?? null, id],
+           address = COALESCE($4, address),
+           opening_times = COALESCE($5, opening_times)
+       WHERE id = $6 RETURNING *`,
+      [
+        data.name ?? null,
+        data.email ?? null,
+        data.phone ?? null,
+        data.address ?? null,
+        data.opening_times ?? null,
+        id,
+      ],
     );
     return business;
   }
