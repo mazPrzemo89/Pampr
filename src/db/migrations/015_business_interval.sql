@@ -1,0 +1,1 @@
+ALTER TABLE business ADD COLUMN interval TEXT NOT NULL CHECK (interval IN ('10', '15', '20')) DEFAULT '15';

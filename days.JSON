@@ -1,0 +1,37 @@
+{
+  "MON": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "TUE": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "WED": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "THU": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "FRI": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "SAT": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  },
+  "SUN": {
+    "working": true,
+    "time": "07:00-15:00",
+    "break": "11:00-11:30"
+  }
+}
