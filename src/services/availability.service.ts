@@ -94,8 +94,6 @@ export class AvailabilityService implements IAvailabilityService {
       const overlaps = bookedSlots.some((b) => {
         const bStart = b.start.getUTCHours() * 60 + b.start.getUTCMinutes();
         const bEnd = b.end.getUTCHours() * 60 + b.end.getUTCMinutes();
-        console.log(start + " < ", bEnd + " && " + end + " > ", bStart);
-        console.log(start < bEnd && end > bStart);
         return start < bEnd && end > bStart;
       });
       if (!overlaps) {
