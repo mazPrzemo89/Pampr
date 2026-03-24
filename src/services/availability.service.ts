@@ -84,6 +84,8 @@ export class AvailabilityService implements IAvailabilityService {
 
     const bookedSlots = await this.bookingService.getBookedSlots(staffId, date);
 
+    const localOffsetMinutes = new Date(date + "T00:00:00").getTimezoneOffset();
+
     const available: string[] = [];
     for (
       let start = windowStart;
@@ -92,8 +94,12 @@ export class AvailabilityService implements IAvailabilityService {
     ) {
       const end = start + treatmentDuration;
       const overlaps = bookedSlots.some((b) => {
-        const bStart = b.start.getUTCHours() * 60 + b.start.getUTCMinutes();
-        const bEnd = b.end.getUTCHours() * 60 + b.end.getUTCMinutes();
+        const bStart =
+          b.start.getUTCHours() * 60 +
+          b.start.getUTCMinutes() +
+          localOffsetMinutes;
+        const bEnd =
+          b.end.getUTCHours() * 60 + b.end.getUTCMinutes() + localOffsetMinutes;
         return end > bStart && start < bEnd;
       });
       if (!overlaps) {
