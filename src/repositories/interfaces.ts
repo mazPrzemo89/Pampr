@@ -1,6 +1,7 @@
 import {
   Admin,
   Booking,
+  BookedSlot,
   Business,
   Staff,
   Treatment,
@@ -62,4 +63,5 @@ export interface ITreatmentRepository {
 
 export interface IBookingRepository {
   findByBusiness(businessId: string): Promise<Booking[]>;
+  findBookedSlots(staffId: string, date: string): Promise<BookedSlot[]>;
 }

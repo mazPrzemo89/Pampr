@@ -21,3 +21,8 @@ export type BusinessAndCategoryParams = z.infer<
 export type BusinessCategoryAndTreatmentParams = z.infer<
   typeof BusinessCategoryAndTreatmentParams
 >;
+
+export const AvailabilityParams = z
+  .object({ staff_id: uuid, treatment_id: uuid, date: z.iso.date() })
+  .strict();
+export type AvailabilityParams = z.infer<typeof AvailabilityParams>;

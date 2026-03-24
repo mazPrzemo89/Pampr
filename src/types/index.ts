@@ -12,6 +12,12 @@ export interface Business {
   phone: string;
   address: string;
   opening_times: OpeningTimes | null;
+  interval: '10' | '15' | '20';
+}
+
+export interface BookedSlot {
+  start: Date;
+  end: Date;
 }
 
 export interface Admin {

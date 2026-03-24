@@ -1,4 +1,4 @@
-import { Booking } from "@/types/index.js";
+import { Booking, BookedSlot } from "@/types/index.js";
 import { IBookingRepository } from "@/repositories/interfaces.js";
 import { IStaffRepository } from "@/repositories/interfaces.js";
 import { AppError } from "@/middleware/error.js";
@@ -6,6 +6,7 @@ import { AppError } from "@/middleware/error.js";
 export interface IBookingService {
   listForBusinessForStaff(staffId: string, businessId: string): Promise<Booking[]>;
   listByBusiness(businessId: string): Promise<Booking[]>;
+  getBookedSlots(staffId: string, date: string): Promise<BookedSlot[]>;
 }
 
 export class BookingService implements IBookingService {
@@ -16,6 +17,10 @@ export class BookingService implements IBookingService {
 
   async listByBusiness(businessId: string): Promise<Booking[]> {
     return this.bookings.findByBusiness(businessId);
+  }
+
+  async getBookedSlots(staffId: string, date: string): Promise<BookedSlot[]> {
+    return this.bookings.findBookedSlots(staffId, date);
   }
 
   async listForBusinessForStaff(
