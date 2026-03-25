@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { requireRole } from "@/middleware/auth.js";
 import { validateParams, validateBody } from "@/middleware/validate.js";
-import { BusinessIdParam } from "@/dtos/params.js";
-import { SetWorkingTimesDto } from "@/dtos/staff.js";
+import { BusinessIdParam, BreakIdParam } from "@/dtos/params.js";
+import { SetWorkingTimesDto, CreateBreakDto } from "@/dtos/staff.js";
 import { staffController } from "@/container.js";
 
 const router = Router();
@@ -23,5 +23,7 @@ router.put(
   validateBody(SetWorkingTimesDto),
   staffController.setWorkingTimes,
 );
+router.post("/break", validateBody(CreateBreakDto), staffController.createBreak);
+router.delete("/break/:break_id", validateParams(BreakIdParam), staffController.deleteBreak);
 
 export default router;

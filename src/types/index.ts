@@ -58,6 +58,12 @@ export interface Treatment {
   category_id: string;
 }
 
+export interface StaffBreak {
+  id: string;
+  staff_id: string;
+  duration: string;
+}
+
 export interface Booking {
   id: string;
   user_id: string;

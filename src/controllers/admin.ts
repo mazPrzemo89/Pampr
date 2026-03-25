@@ -5,8 +5,9 @@ import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
-import { SetWorkingTimesDto } from "@/dtos/staff.js";
+import { SetWorkingTimesDto, CreateBreakDto } from "@/dtos/staff.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
+import { IBreakService } from "@/services/break.service.js";
 import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { ok, created } from "@/utils/success.js";
@@ -20,6 +21,7 @@ export function makeAdminController(
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
   bookingService: IBookingService,
+  breakService: IBreakService,
 ) {
   function getAdminId(req: Request): string {
     const adminId = req.auth?.id;
@@ -252,6 +254,28 @@ export function makeAdminController(
           req.body as CreateTreatmentDto,
         );
         created(res, treatment);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    createStaffBreak: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const staffId = req.params.staff_id as string;
+        const brk = await breakService.createForStaffByAdmin(adminId, staffId, req.body as CreateBreakDto);
+        created(res, brk);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    deleteStaffBreak: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const { staff_id, break_id } = req.params as { staff_id: string; break_id: string };
+        await breakService.deleteForStaffByAdmin(adminId, staff_id, break_id);
+        ok(res, null);
       } catch (err) {
         next(err);
       }

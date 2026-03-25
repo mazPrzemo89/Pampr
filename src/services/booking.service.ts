@@ -1,5 +1,5 @@
 import { Booking, BookedSlot } from "@/types/index.js";
-import { IBookingRepository } from "@/repositories/interfaces.js";
+import { IBookingRepository, IBreakRepository } from "@/repositories/interfaces.js";
 import { IStaffRepository } from "@/repositories/interfaces.js";
 import { AppError } from "@/middleware/error.js";
 
@@ -13,6 +13,7 @@ export class BookingService implements IBookingService {
   constructor(
     private bookings: IBookingRepository,
     private staffRepo: IStaffRepository,
+    private breakRepo: IBreakRepository,
   ) {}
 
   async listByBusiness(businessId: string): Promise<Booking[]> {
@@ -20,7 +21,11 @@ export class BookingService implements IBookingService {
   }
 
   async getBookedSlots(staffId: string, date: string): Promise<BookedSlot[]> {
-    return this.bookings.findBookedSlots(staffId, date);
+    const [bookings, breaks] = await Promise.all([
+      this.bookings.findBookedSlots(staffId, date),
+      this.breakRepo.findByStaffAndDate(staffId, date),
+    ]);
+    return [...bookings, ...breaks];
   }
 
   async listForBusinessForStaff(

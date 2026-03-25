@@ -4,6 +4,7 @@ import {
   BookedSlot,
   Business,
   Staff,
+  StaffBreak,
   Treatment,
   TreatmentCategory,
   User,
@@ -64,4 +65,11 @@ export interface ITreatmentRepository {
 export interface IBookingRepository {
   findByBusiness(businessId: string): Promise<Booking[]>;
   findBookedSlots(staffId: string, date: string): Promise<BookedSlot[]>;
+}
+
+export interface IBreakRepository {
+  create(staffId: string, date: string, start: string, end: string): Promise<StaffBreak>;
+  deleteById(id: string): Promise<void>;
+  findById(id: string): Promise<StaffBreak | null>;
+  findByStaffAndDate(staffId: string, date: string): Promise<BookedSlot[]>;
 }

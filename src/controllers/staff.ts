@@ -5,8 +5,9 @@ import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { IBookingService } from "@/services/booking.service.js";
-import { ok } from "@/utils/success.js";
-import { SetWorkingTimesDto } from "@/dtos/staff.js";
+import { IBreakService } from "@/services/break.service.js";
+import { ok, created } from "@/utils/success.js";
+import { SetWorkingTimesDto, CreateBreakDto } from "@/dtos/staff.js";
 
 export function makeStaffController(
   businessService: IBusinessService,
@@ -14,6 +15,7 @@ export function makeStaffController(
   categoryService: ITreatmentCategoryService,
   treatmentService: ITreatmentService,
   bookingService: IBookingService,
+  breakService: IBreakService,
 ) {
   function getStaffId(req: Request): string {
     const staffId = req.auth?.id;
@@ -77,6 +79,30 @@ export function makeStaffController(
           req.params.business_id,
         );
         ok(res, bookings);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    createBreak: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const staffId = getStaffId(req);
+        const brk = await breakService.createForStaff(staffId, req.body as CreateBreakDto);
+        created(res, brk);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    deleteBreak: async (
+      req: Request<{ break_id: string }>,
+      res: Response,
+      next: NextFunction,
+    ) => {
+      try {
+        const staffId = getStaffId(req);
+        await breakService.deleteForStaff(staffId, req.params.break_id);
+        ok(res, null);
       } catch (err) {
         next(err);
       }
