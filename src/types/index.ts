@@ -60,13 +60,14 @@ export interface Treatment {
 
 export interface Booking {
   id: string;
-  user_id: string;
+  user_id: string | null;
   business_id: string;
   staff_id: string;
-  treatment_id: string;
+  treatment_id: string | null;
   date: string;
   time: string;
   cancelled: boolean;
   cancellation_time: string | null;
   cancellation_reason: string | null;
+  is_break: boolean;
 }

@@ -5,7 +5,7 @@ import { IStaffService } from "@/services/staff.service.js";
 import { ITreatmentCategoryService } from "@/services/treatmentCategory.service.js";
 import { ITreatmentService } from "@/services/treatment.service.js";
 import { CreateBusinessDto, UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
-import { SetWorkingTimesDto } from "@/dtos/staff.js";
+import { SetWorkingTimesDto, CreateBreakDto } from "@/dtos/staff.js";
 import { CreateStaffDto } from "@/dtos/staff.js";
 import { CreateTreatmentCategoryDto, UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { CreateTreatmentDto, UpdateTreatmentDto } from "@/dtos/treatment.js";
@@ -252,6 +252,38 @@ export function makeAdminController(
           req.body as CreateTreatmentDto,
         );
         created(res, treatment);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    createStaffBreak: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const staffId = req.params.staff_id as string;
+        const staff = await staffService.getById(staffId);
+        await adminService.verifyBusinessAccess(adminId, staff.business_id);
+        const brk = await bookingService.createBreakForAdmin(staffId, req.body as CreateBreakDto);
+        created(res, brk);
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    deleteStaffBreak: async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const adminId = getAdminId(req);
+        const staffId = req.params.staff_id as string;
+        const breakId = req.params.break_id as string;
+        const [staff, brk] = await Promise.all([
+          staffService.getById(staffId),
+          bookingService.findBreakById(breakId),
+        ]);
+        if (!brk) throw new AppError(404, "Break not found");
+        if (brk.staff_id !== staffId) throw new AppError(404, "Break not found");
+        await adminService.verifyBusinessAccess(adminId, staff.business_id);
+        await bookingService.deleteBreakForAdmin(breakId);
+        ok(res, null);
       } catch (err) {
         next(err);
       }

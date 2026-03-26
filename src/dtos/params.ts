@@ -22,6 +22,14 @@ export type BusinessCategoryAndTreatmentParams = z.infer<
   typeof BusinessCategoryAndTreatmentParams
 >;
 
+export const BreakIdParam = z.object({ break_id: uuid }).strict();
+export type BreakIdParam = z.infer<typeof BreakIdParam>;
+
+export const StaffAndBreakParams = z
+  .object({ staff_id: uuid, break_id: uuid })
+  .strict();
+export type StaffAndBreakParams = z.infer<typeof StaffAndBreakParams>;
+
 export const AvailabilityParams = z
   .object({ staff_id: uuid, treatment_id: uuid, date: z.iso.date() })
   .strict();
