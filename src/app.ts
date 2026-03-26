@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import adminRouter from "@/routes/admin.js";
 import staffRouter from "@/routes/staff.js";
 import userRouter from "@/routes/user.js";
@@ -7,6 +8,7 @@ import { loggerMiddleware } from "@/middleware/logger.js";
 
 const app = express();
 
+app.use(cors());
 app.use(loggerMiddleware);
 app.use(express.json());
 
