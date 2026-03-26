@@ -65,7 +65,6 @@ export interface Booking {
   staff_id: string;
   treatment_id: string | null;
   date: string;
-  time: string;
   cancelled: boolean;
   cancellation_time: string | null;
   cancellation_reason: string | null;

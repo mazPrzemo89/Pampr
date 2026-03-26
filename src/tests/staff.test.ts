@@ -20,22 +20,31 @@ function makeReq(overrides: Partial<Request> = {}): Request {
 function makeMockBusinessService(): jest.Mocked<IBusinessService> {
   return {
     listAll: jest.fn(),
+    listByAdmin: jest.fn(),
+    getById: jest.fn(),
     create: jest.fn(),
+    update: jest.fn(),
+    setOpeningTimes: jest.fn(),
   };
 }
 
 function makeMockStaffService(): jest.Mocked<IStaffService> {
   return {
     listByBusiness: jest.fn(),
+    listByBusinessIds: jest.fn(),
     createForBusiness: jest.fn(),
     getById: jest.fn(),
+    deleteById: jest.fn(),
+    setWorkingTimes: jest.fn(),
   };
 }
 
 function makeMockCategoryService(): jest.Mocked<ITreatmentCategoryService> {
   return {
     listByBusiness: jest.fn(),
+    getById: jest.fn(),
     createForBusiness: jest.fn(),
+    update: jest.fn(),
   };
 }
 
@@ -43,13 +52,22 @@ function makeMockTreatmentService(): jest.Mocked<ITreatmentService> {
   return {
     listByCategory: jest.fn(),
     listByBusiness: jest.fn(),
+    getById: jest.fn(),
     createForBusiness: jest.fn(),
+    update: jest.fn(),
   };
 }
 
 function makeMockBookingService(): jest.Mocked<IBookingService> {
   return {
     listForBusinessForStaff: jest.fn(),
+    listByBusiness: jest.fn(),
+    getBookedSlots: jest.fn(),
+    createBreakForStaff: jest.fn(),
+    deleteBreakForStaff: jest.fn(),
+    createBreakForAdmin: jest.fn(),
+    deleteBreakForAdmin: jest.fn(),
+    findBreakById: jest.fn(),
   };
 }
 
@@ -87,7 +105,6 @@ describe("StaffController", () => {
         staff_id: "s1",
         treatment_type: "Massage",
         date: "2026-04-01",
-        time: "10:00:00",
         cancelled: false,
         cancellation_time: null,
         cancellation_reason: null,
