@@ -64,4 +64,7 @@ export interface ITreatmentRepository {
 export interface IBookingRepository {
   findByBusiness(businessId: string): Promise<Booking[]>;
   findBookedSlots(staffId: string, date: string): Promise<BookedSlot[]>;
+  createBreak(staffId: string, businessId: string, date: string, start: string, end: string): Promise<Booking>;
+  findBreakById(id: string): Promise<Booking | null>;
+  deleteBreak(id: string): Promise<void>;
 }

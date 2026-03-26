@@ -84,7 +84,7 @@ export class AvailabilityService implements IAvailabilityService {
 
     const bookedSlots = await this.bookingService.getBookedSlots(staffId, date);
 
-    const localOffsetMinutes = new Date(date + "T00:00:00").getTimezoneOffset();
+    const localOffsetMinutes = -new Date(date + "T00:00:00").getTimezoneOffset();
 
     const available: string[] = [];
     for (

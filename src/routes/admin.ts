@@ -10,9 +10,10 @@ import {
   StaffIdParam,
   BusinessAndCategoryParams,
   BusinessCategoryAndTreatmentParams,
+  StaffAndBreakParams,
 } from "@/dtos/params.js";
 import { UpdateBusinessDto, SetOpeningTimesDto } from "@/dtos/business.js";
-import { SetWorkingTimesDto } from "@/dtos/staff.js";
+import { SetWorkingTimesDto, CreateBreakDto } from "@/dtos/staff.js";
 import { UpdateTreatmentCategoryDto } from "@/dtos/treatmentCategory.js";
 import { UpdateTreatmentDto } from "@/dtos/treatment.js";
 import { adminController } from "@/container.js";
@@ -100,6 +101,19 @@ router.put(
   validateParams(BusinessCategoryAndTreatmentParams),
   validateBody(UpdateTreatmentDto),
   adminController.updateTreatment,
+);
+
+// Staff breaks
+router.post(
+  "/staff/:staff_id/break",
+  validateParams(StaffIdParam),
+  validateBody(CreateBreakDto),
+  adminController.createStaffBreak,
+);
+router.delete(
+  "/staff/:staff_id/break/:break_id",
+  validateParams(StaffAndBreakParams),
+  adminController.deleteStaffBreak,
 );
 
 export default router;
