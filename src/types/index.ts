@@ -49,6 +49,10 @@ export interface TreatmentCategory {
   business_id: string;
 }
 
+export interface TreatmentCategoryWithTreatments extends TreatmentCategory {
+  treatments: Treatment[];
+}
+
 export interface Treatment {
   id: string;
   name: string;

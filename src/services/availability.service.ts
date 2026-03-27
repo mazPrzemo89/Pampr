@@ -87,12 +87,14 @@ export class AvailabilityService implements IAvailabilityService {
     const localOffsetMinutes = new Date(date + "T00:00:00").getTimezoneOffset();
 
     const available: string[] = [];
+    console.log("hello");
     for (
       let start = windowStart;
       start + treatmentDuration <= windowEnd;
       start += interval
     ) {
       const end = start + treatmentDuration;
+      console.log("hello");
       const overlaps = bookedSlots.some((b) => {
         const bStart =
           b.start.getUTCHours() * 60 +

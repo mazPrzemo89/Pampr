@@ -1,0 +1,87 @@
+.summary {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.summary h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-gray-300);
+  margin: 0 0 0.75rem;
+}
+
+.summary ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.summary li {
+  color: var(--color-gray-200);
+  font-size: 0.95rem;
+}
+
+.form {
+  max-width: 28rem;
+}
+
+.form h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-gray-200);
+  margin: 0 0 1.25rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.actions {
+  margin-top: 1.5rem;
+}
+
+.btn {
+  background-color: var(--color-primary-600);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-primary-700);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.success p {
+  color: var(--color-gray-200);
+  margin-bottom: 1rem;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+
+.note code {
+  background-color: var(--color-surface);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  color: var(--color-primary-300);
+}

@@ -7,6 +7,7 @@ import { IUserService } from "@/services/user.service.js";
 import { IAvailabilityService } from "@/services/availability.service.js";
 import { CreateUserDto } from "@/dtos/user.js";
 import { ok, created } from "@/utils/success.js";
+import { Treatment, TreatmentCategoryWithTreatments } from "@/types/index.js";
 
 export function makeUserController(
   userService: IUserService,
@@ -48,31 +49,31 @@ export function makeUserController(
       }
     },
 
-    listCategoriesForBusiness: async (
+    listCategoriesWithTreatments: async (
       req: Request<{ business_id: string }>,
       res: Response,
       next: NextFunction,
     ) => {
       try {
-        const categories = await categoryService.listByBusiness(
-          req.params.business_id,
-        );
-        ok(res, categories);
-      } catch (err) {
-        next(err);
-      }
-    },
+        const [categories, treatments] = await Promise.all([
+          categoryService.listByBusiness(req.params.business_id),
+          treatmentService.listByBusiness(req.params.business_id),
+        ]);
 
-    listTreatmentsForCategory: async (
-      req: Request<{ category_id: string }>,
-      res: Response,
-      next: NextFunction,
-    ) => {
-      try {
-        const treatments = await treatmentService.listByCategory(
-          req.params.category_id,
+        const treatmentsByCategory = treatments.reduce<Record<string, Treatment[]>>(
+          (acc, t) => {
+            (acc[t.category_id] ??= []).push(t);
+            return acc;
+          },
+          {},
         );
-        ok(res, treatments);
+
+        const result: TreatmentCategoryWithTreatments[] = categories.map((cat) => ({
+          ...cat,
+          treatments: treatmentsByCategory[cat.id] ?? [],
+        }));
+
+        ok(res, result);
       } catch (err) {
         next(err);
       }

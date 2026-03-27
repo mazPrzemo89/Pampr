@@ -1,0 +1,12 @@
+.content {
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.content h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  margin: 0 0 1.5rem;
+}

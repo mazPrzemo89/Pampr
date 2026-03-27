@@ -5,7 +5,7 @@ import { IBookingRepository } from "@/repositories/interfaces.js";
 export class BookingRepository implements IBookingRepository {
   async findByBusiness(businessId: string): Promise<Booking[]> {
     return query<Booking>(
-      "SELECT * FROM booking WHERE business_id = $1 ORDER BY time",
+      "SELECT * FROM booking WHERE business_id = $1 ORDER BY date",
       [businessId],
     );
   }
